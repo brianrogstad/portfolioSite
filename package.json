@@ -68,7 +68,8 @@
     "serialize-javascript": "^7.0.5",
     "tar": "^7.5.13",
     "@angular-devkit/build-angular": {
-      "http-proxy-middleware": "^3.0.7"
+      "http-proxy-middleware": "^3.0.7",
+      "terser": "5.51.4"
     },
     "@typescript-eslint/typescript-estree": {
       "minimatch": "^11.0.1"
