@@ -137,14 +137,14 @@ export class ProjectsService {
     }
     const idx = routed.findIndex((c) => c.id === id);
     if (idx === -1) return {};
+    const { section, title } = routed[idx];
+    const prev = routed[idx - 1];
+    const next = routed[idx + 1];
     return {
-      prev: idx > 0 ? { id: routed[idx - 1].id, title: routed[idx - 1].title } : undefined,
-      next:
-        idx < routed.length - 1
-          ? { id: routed[idx + 1].id, title: routed[idx + 1].title }
-          : undefined,
-      section: routed[idx].section,
-      title: routed[idx].title,
+      prev: prev ? { id: prev.id, title: prev.title } : undefined,
+      next: next ? { id: next.id, title: next.title } : undefined,
+      section,
+      title,
     };
   }
 }
