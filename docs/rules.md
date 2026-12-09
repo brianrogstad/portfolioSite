@@ -55,7 +55,7 @@ Product behavior, design standards, and content guidelines. Technical coding rul
 - Meta descriptions: 150-160 characters
 - Open Graph tags for social sharing
 - Canonical URLs (self-referential)
-- Sitemap automatically generated
+- Sitemap maintained by hand in `public/sitemap.xml`; postbuild `check-sitemap-routes.mjs` verifies listed URLs resolve to prerendered output (not generated at build time)
 - Robots.txt in `public/`
 
 ### Project Pages

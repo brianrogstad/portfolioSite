@@ -351,7 +351,7 @@ npm run build
 - **Semantic HTML:** Proper heading hierarchy, semantic tags
 - **Meta tags:** Title, description on all pages
 - **Open Graph:** For social sharing
-- **Sitemap:** Auto-generated, submitted to search engines
+- **Sitemap:** Hand-maintained `public/sitemap.xml`, checked at postbuild by `check-sitemap-routes.mjs`; not generated
 - **Robots.txt:** Allows all crawlers
 - **Structured data:** (Optional) Schema.org markup
 
