@@ -44,7 +44,7 @@ test('evaluator journey: home, case study, about, not found', async ({ page }) =
   await expect(page.getByRole('heading', { level: 1, name: 'About Me' })).toBeVisible();
 
   // Connect: the evaluator's way to reach out from About.
-  const connect = page.getByRole('complementary', { name: 'Get in touch' });
+  const connect = page.getByRole('complementary', { name: 'Connect' });
   await expect(connect).toBeVisible();
   await expect(connect.getByRole('link', { name: 'Connect with me on LinkedIn' })).toHaveAttribute(
     'href',

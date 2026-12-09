@@ -7,7 +7,7 @@ describe('ConnectSectionComponent', () => {
     fixture.detectChanges();
 
     const aside = fixture.nativeElement.querySelector('aside') as HTMLElement;
-    expect(aside.getAttribute('aria-label')).toBe('Get in touch');
+    expect(aside.getAttribute('aria-label')).toBe('Connect');
   });
 
   it('links each social profile in a new tab, safely, with a spoken name', () => {
