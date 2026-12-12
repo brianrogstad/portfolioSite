@@ -78,8 +78,8 @@ export class ProjectsService {
   async getProject(id: string): Promise<ProjectDetail | undefined> {
     const cached = this.peek(id);
     if (cached) return cached;
+    if (!Object.hasOwn(this.loaders, id)) return undefined;
     const loader = this.loaders[id];
-    if (!loader) return undefined;
     // The app is zoneless, so nothing else tells server rendering to wait
     // for this import; without the pending task the page would serialize
     // in its loading state.

@@ -103,6 +103,11 @@ describe('ProjectsService', () => {
       expect(await service.getProject('unknown')).toBeUndefined();
     });
 
+    it('treats inherited object names as unknown project ids', async () => {
+      expect(await service.getProject('toString')).toBeUndefined();
+      expect(await service.getProject('constructor')).toBeUndefined();
+    });
+
     it('loads and returns a known project', async () => {
       expect(await service.getProject('known')).toEqual(project);
       expect(loader).toHaveBeenCalledTimes(1);
