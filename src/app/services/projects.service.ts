@@ -104,11 +104,9 @@ export class ProjectsService {
     const cached = this.cache.get(id);
     if (cached) return cached;
     const transferred = this.transferState.get(projectKey(id), undefined);
-    if (transferred) {
-      this.cache.set(id, transferred);
-      return transferred;
-    }
-    return undefined;
+    if (!transferred) return undefined;
+    this.cache.set(id, transferred);
+    return transferred;
   }
 
   getHomeCardSections(): HomeCardSection[] {
