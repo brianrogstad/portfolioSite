@@ -54,3 +54,7 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run build
+      # The path someone evaluating the site takes: home, a project, about, connect.
+      # Deploy waits on this workflow, so a broken path never ships.
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test e2e/evaluator-journey.spec.ts --project=chromium
