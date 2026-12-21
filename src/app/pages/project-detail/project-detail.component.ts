@@ -63,8 +63,17 @@ export class ProjectDetailComponent implements OnInit {
    * bare "Loading…".
    */
   knownTitle?: string;
+  /**
+   * Number of the one load allowed to touch the page. Every navigation, retry
+   * and the component's destruction moves it on, so an import still pending
+   * for a project the visitor has already left settles into nothing: it can't
+   * put that project, or its failure, on the URL now showing, nor end that
+   * page's loading state.
+   */
+  private currentLoad = 0;
 
   ngOnInit() {
+    this.destroyRef.onDestroy(() => this.currentLoad++);
     this.route.params.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
       this.projectId = params['id'];
       const nav = this.projectsService.getProjectNav(this.projectId);
@@ -82,6 +91,10 @@ export class ProjectDetailComponent implements OnInit {
   }
 
   private loadProject() {
+    // Taken before the cached path below, so going back to a cached project
+    // also retires the import of the one just left.
+    const load = ++this.currentLoad;
+    const superseded = () => load !== this.currentLoad;
     this.loadFailed = false;
 
     // Prerendered pages carry their project data; using it synchronously keeps
@@ -104,8 +117,11 @@ export class ProjectDetailComponent implements OnInit {
 
     this.projectsService
       .getProject(this.projectId)
-      .then((data) => this.applyProject(data))
+      .then((data) => {
+        if (!superseded()) this.applyProject(data);
+      })
       .catch(() => {
+        if (superseded()) return;
         this.loadFailed = true;
         this.seo.update({
           title: 'Project Unavailable — Brian Rogstad',
@@ -114,6 +130,7 @@ export class ProjectDetailComponent implements OnInit {
         });
       })
       .finally(() => {
+        if (superseded()) return;
         this.loading = false;
         this.cdr.markForCheck();
       });

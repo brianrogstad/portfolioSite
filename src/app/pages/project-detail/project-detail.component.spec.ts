@@ -235,6 +235,121 @@ describe('ProjectDetailComponent', () => {
     expect(getProjectSpy).toHaveBeenCalledTimes(1);
   });
 
+  describe('a load the visitor has already moved past', () => {
+    // An uncached project's import can settle after the visitor has left it:
+    // back to a cached project, on to another uncached one, a retry, or off the
+    // page entirely. Only the active load may change the content, the metadata
+    // or the loading state; a late one would put the wrong project, or a stale
+    // failure, on the URL now showing.
+    const cached: ProjectDetail = { id: 'cached', title: 'Cached', category: 'UI Design' };
+    const late: ProjectDetail = { id: 'late', title: 'Late', category: 'UI Design' };
+    let loads: {
+      resolve: (data: ProjectDetail | undefined) => void;
+      reject: (err: Error) => void;
+    }[];
+    let seoSpy: jasmine.Spy;
+
+    // A macrotask, so every settled import has run its then/catch/finally.
+    const flush = () => new Promise<void>((done) => setTimeout(done));
+    const seoTitles = () => seoSpy.calls.allArgs().map(([payload]) => payload.title);
+    const heading = () => {
+      fixture.detectChanges();
+      return (fixture.nativeElement.querySelector('h1') as HTMLElement)?.textContent?.trim();
+    };
+
+    beforeEach(async () => {
+      await flush(); // the initial 'test' load settles before the spies go on
+      loads = [];
+      getProjectSpy.and.callFake(
+        () =>
+          new Promise<ProjectDetail | undefined>((resolve, reject) =>
+            loads.push({ resolve, reject }),
+          ),
+      );
+      spyOn(TestBed.inject(ProjectsService), 'peek').and.callFake((id: string) =>
+        id === 'cached' ? cached : undefined,
+      );
+      seoSpy = spyOn(TestBed.inject(SeoService), 'update');
+    });
+
+    it('keeps the cached project the visitor went back to when the earlier import resolves', async () => {
+      params$.next({ id: 'late' });
+      params$.next({ id: 'cached' });
+      expect(component.project).toBe(cached);
+
+      loads[0].resolve(late);
+      await flush();
+
+      expect(component.project).toBe(cached);
+      expect(component.loading).toBeFalse();
+      expect(seoTitles()).not.toContain('Late — Brian Rogstad');
+      expect(seoSpy.calls.mostRecent().args[0]).toEqual(
+        jasmine.objectContaining({ title: 'Cached — Brian Rogstad', path: '/projects/cached/' }),
+      );
+      expect(heading()).toBe('Cached');
+    });
+
+    it('keeps the cached project the visitor went back to when the earlier import fails', async () => {
+      params$.next({ id: 'late' });
+      params$.next({ id: 'cached' });
+
+      loads[0].reject(new Error('chunk load failed'));
+      await flush();
+
+      expect(component.loadFailed).toBeFalse();
+      expect(component.project).toBe(cached);
+      expect(seoTitles()).not.toContain('Project Unavailable — Brian Rogstad');
+      expect(heading()).toBe('Cached');
+    });
+
+    it('lets only the newer of two uncached loads settle the page', async () => {
+      params$.next({ id: 'late' });
+      params$.next({ id: 'version-seven' });
+      const [stale, current] = loads;
+
+      stale.resolve(late);
+      await flush();
+      expect(component.loading).toBeTrue();
+      expect(component.project).toBeUndefined();
+      expect(seoSpy).not.toHaveBeenCalled();
+      expect(heading()).toBe('Version Seven');
+
+      current.resolve({ id: 'version-seven', title: 'Version Seven', category: 'web' });
+      await flush();
+      expect(component.loading).toBeFalse();
+      expect(component.project?.title).toBe('Version Seven');
+      expect(seoTitles()).toEqual(['Version Seven — Brian Rogstad']);
+    });
+
+    it('lets a retry supersede the load it replaces', async () => {
+      params$.next({ id: 'late' });
+      component.retry();
+      const [stale, current] = loads;
+
+      stale.reject(new Error('chunk load failed'));
+      await flush();
+      expect(component.loadFailed).toBeFalse();
+      expect(component.loading).toBeTrue();
+      expect(seoSpy).not.toHaveBeenCalled();
+
+      current.resolve(late);
+      await flush();
+      expect(component.loading).toBeFalse();
+      expect(component.project).toBe(late);
+    });
+
+    it('changes nothing when the import settles after the page is destroyed', async () => {
+      params$.next({ id: 'late' });
+      fixture.destroy();
+
+      loads[0].resolve(late);
+      await flush();
+
+      expect(seoSpy).not.toHaveBeenCalled();
+      expect(component.project).toBeUndefined();
+    });
+  });
+
   describe('SEO payload from applyProject', () => {
     let seoSpy: jasmine.Spy;
 
