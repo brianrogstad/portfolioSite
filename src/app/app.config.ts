@@ -1,5 +1,10 @@
 import { LocationStrategy, TrailingSlashPathLocationStrategy } from '@angular/common';
-import { ApplicationConfig, ErrorHandler, provideZonelessChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  ErrorHandler,
+  provideBrowserGlobalErrorListeners,
+  provideZonelessChangeDetection,
+} from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
@@ -19,6 +24,9 @@ export const appConfig: ApplicationConfig = {
     // uses the final trailing-slash URL that the sitemap and canonicals carry.
     { provide: LocationStrategy, useClass: TrailingSlashPathLocationStrategy },
     provideClientHydration(withNoIncrementalHydration()),
+    // On its own the ErrorHandler only hears errors Angular forwards. The global
+    // listeners hand it window errors and unhandled promise rejections too.
+    provideBrowserGlobalErrorListeners(),
     { provide: ErrorHandler, useClass: ClientErrorHandler },
   ],
 };

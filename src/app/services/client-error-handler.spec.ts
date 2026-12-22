@@ -1,5 +1,6 @@
 import { DOCUMENT, ErrorHandler } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { createApplication } from '@angular/platform-browser';
 
 import { appConfig } from '../app.config';
 import { ClientErrorHandler } from './client-error-handler';
@@ -63,5 +64,30 @@ describe('ClientErrorHandler', () => {
       (p) => typeof p === 'object' && p !== null && 'provide' in p && p.provide === ErrorHandler,
     ) as { useClass?: unknown } | undefined;
     expect(provider?.useClass).toBe(ClientErrorHandler);
+  });
+
+  it('reports window errors and unhandled rejections raised outside Angular', async () => {
+    // The test runner owns the real window's error events, so the app listens on a stand-in.
+    gtag = jasmine.createSpy('gtag');
+    const standIn = Object.assign(new EventTarget(), { gtag });
+    const doc = document.implementation.createHTMLDocument();
+    Object.defineProperty(doc, 'defaultView', { value: standIn });
+    const app = await createApplication({
+      providers: [...appConfig.providers, { provide: DOCUMENT, useValue: doc }],
+    });
+
+    standIn.dispatchEvent(new ErrorEvent('error', { error: new TypeError('native timer') }));
+    standIn.dispatchEvent(
+      new PromiseRejectionEvent('unhandledrejection', {
+        promise: Promise.resolve(),
+        reason: new Error('nobody caught this'),
+      }),
+    );
+    app.destroy();
+
+    expect(gtag.calls.allArgs()).toEqual([
+      ['event', 'exception', { description: 'TypeError: native timer', fatal: false }],
+      ['event', 'exception', { description: 'Error: nobody caught this', fatal: false }],
+    ]);
   });
 });
