@@ -6,23 +6,39 @@
     <ul>
       @for (client of clients; track client.title) {
         <li>
-          <a
-            [attr.href]="client.href ?? null"
-            [title]="client.title"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <img
-              [src]="client.src"
-              width="187"
-              height="142"
-              [alt]="client.alt"
-              [attr.loading]="lazy ? 'lazy' : null"
-              [attr.decoding]="lazy ? 'async' : null"
-            />
-          </a>
+          @if (client.href) {
+            <a
+              [href]="client.href"
+              [title]="client.title"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ng-container
+                [ngTemplateOutlet]="logo"
+                [ngTemplateOutletContext]="{ $implicit: client }"
+              />
+            </a>
+          } @else {
+            <span>
+              <ng-container
+                [ngTemplateOutlet]="logo"
+                [ngTemplateOutletContext]="{ $implicit: client }"
+              />
+            </span>
+          }
         </li>
       }
     </ul>
   </div>
 </aside>
+
+<ng-template #logo let-client>
+  <img
+    [src]="client.src"
+    width="187"
+    height="142"
+    [alt]="client.alt"
+    [attr.loading]="lazy ? 'lazy' : null"
+    [attr.decoding]="lazy ? 'async' : null"
+  />
+</ng-template>

@@ -319,7 +319,9 @@
     display: block;
   }
 
-  a {
+  // A client whose site is gone keeps its place, unlinked.
+  a,
+  span {
     display: block;
     padding: 20px 2%;
     text-align: center;
@@ -346,7 +348,8 @@
     gap: $spacing-lg;
   }
 
-  .clients a {
+  .clients a,
+  .clients span {
     align-items: center;
     background: $snow;
     border-radius: 8px;

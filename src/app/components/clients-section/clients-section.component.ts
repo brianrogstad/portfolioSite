@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 interface Client {
@@ -11,6 +12,7 @@ interface Client {
 @Component({
   selector: 'app-clients-section',
   standalone: true,
+  imports: [NgTemplateOutlet],
   templateUrl: './clients-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

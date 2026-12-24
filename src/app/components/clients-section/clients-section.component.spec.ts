@@ -19,12 +19,10 @@ describe('ClientsSectionComponent', () => {
     expect(items.length).toBe(component.clients.length);
     items.forEach((li, i) => {
       const client = component.clients[i];
-      const a = li.querySelector('a') as HTMLAnchorElement;
+      const a = li.querySelector('a');
       const img = li.querySelector('img') as HTMLImageElement;
-      expect(a.getAttribute('href'))
-        .withContext(client.title)
-        .toBe(client.href ?? null);
-      if (client.href) expect(a.rel).withContext(client.title).toContain('noopener');
+      expect(a?.getAttribute('href')).withContext(client.title).toBe(client.href);
+      if (client.href) expect(a?.rel).withContext(client.title).toContain('noopener');
       expect(img.getAttribute('src')).withContext(client.title).toBe(client.src);
       expect(img.alt).withContext(client.title).toBe(client.alt);
       expect(img.alt.trim()).withContext(client.title).not.toBe('');
