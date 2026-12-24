@@ -4,9 +4,14 @@
   </header>
   <div class="clients">
     <ul>
-      @for (client of clients; track client.href) {
+      @for (client of clients; track client.title) {
         <li>
-          <a [href]="client.href" [title]="client.title" target="_blank" rel="noopener noreferrer">
+          <a
+            [attr.href]="client.href ?? null"
+            [title]="client.title"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <img
               [src]="client.src"
               width="187"

@@ -9,7 +9,7 @@ describe('ClientsSectionComponent', () => {
     return fixture;
   };
 
-  it('renders one linked, described logo per client', () => {
+  it('renders one described logo per client, linked when the company has a site', () => {
     const fixture = render(false);
     const component = fixture.componentInstance;
     const items = Array.from(
@@ -21,8 +21,10 @@ describe('ClientsSectionComponent', () => {
       const client = component.clients[i];
       const a = li.querySelector('a') as HTMLAnchorElement;
       const img = li.querySelector('img') as HTMLImageElement;
-      expect(a.getAttribute('href')).withContext(client.title).toBe(client.href);
-      expect(a.rel).withContext(client.title).toContain('noopener');
+      expect(a.getAttribute('href'))
+        .withContext(client.title)
+        .toBe(client.href ?? null);
+      if (client.href) expect(a.rel).withContext(client.title).toContain('noopener');
       expect(img.getAttribute('src')).withContext(client.title).toBe(client.src);
       expect(img.alt).withContext(client.title).toBe(client.alt);
       expect(img.alt.trim()).withContext(client.title).not.toBe('');

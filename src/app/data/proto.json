@@ -14,14 +14,14 @@
     },
     {
       "src": "/images/proto/map4.jpg",
-      "alt": "Screenshot of Prototype Overview for Utility Screens",
+      "alt": "Screenshot of the Prototype Overview for Settings and Account Management",
       "width": 1000,
       "height": 620,
       "caption": "<strong>Administrative Tool for User and Account Management:</strong> Prototype overview for the Settings, Placements, and Admin/Manage Accounts sections, mapping the user flows for adding, editing, and managing accounts across complex decision paths."
     },
     {
       "src": "/images/proto/map5.jpg",
-      "alt": "Screenshot of Prototype Overview for Utility Screens",
+      "alt": "Screenshot of the Documented User Flows for Adding and Deleting Users",
       "width": 1000,
       "height": 620,
       "caption": "<strong>Detailed User Flows for Feature Testing and Implementation:</strong> Documented user flows covering the default path, input error states, maximum user capacity, and user deletion. Each flow includes annotations and navigation paths for the development handoff."

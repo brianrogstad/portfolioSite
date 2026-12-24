@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
 interface Client {
-  href: string;
+  /** Left out when the company's site is gone: the logo stays, unlinked. */
+  href?: string;
   title: string;
   src: string;
   alt: string;
@@ -19,7 +20,7 @@ export class ClientsSectionComponent {
 
   readonly clients: Client[] = [
     {
-      href: 'https://olson.com/',
+      href: 'https://www.icf.com/next',
       title: 'Olson',
       src: '/images/brands/olson-logo.png',
       alt: 'Olson Logo',
@@ -43,7 +44,6 @@ export class ClientsSectionComponent {
       alt: 'Sun Country Logo',
     },
     {
-      href: 'https://www.thelimited.com/',
       title: 'Limited',
       src: '/images/brands/limited-logo.png',
       alt: 'The Limited Logo',

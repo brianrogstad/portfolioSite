@@ -7,14 +7,14 @@
   "images": [
     {
       "src": "/images/tremor-maps/map1.jpg",
-      "alt": "Screenshot of Site Map",
+      "alt": "Screenshot of the Login and Account Recovery Flow",
       "width": 1000,
       "height": 612,
       "caption": "<strong>User Authentication Flow:</strong> The full auth flow — login, account creation, and credential recovery. Green nodes indicate success states, red indicate failure, with retry loops at each validation point."
     },
     {
       "src": "/images/tremor-maps/map2.jpg",
-      "alt": "Screenshot of Site Map",
+      "alt": "Screenshot of the Application Sitemap",
       "width": 1000,
       "height": 612,
       "caption": "<strong>Application Sitemap:</strong> The full navigation hierarchy, from top-level pages (dashboard, analytics, admin, settings) through the Placements sub-pages, modals, and print views."
