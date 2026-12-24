@@ -10,14 +10,14 @@
       "alt": "Tremor Design System Project Overview",
       "width": 1000,
       "height": 313,
-      "caption": "<strong>Design System Overview:</strong> The full Tremor design system in Figma — modals, chips, tables, elevation, typography, colors, buttons, form elements, and navigation patterns, all in one organized file."
+      "caption": "<strong>Design System Overview:</strong> The full Tremor design system in Figma. Modals, chips, tables, elevation, typography, colors, buttons, form elements, and navigation patterns, all in one organized file."
     },
     {
       "src": "/images/tremor-system/colors.jpg",
       "alt": "Design System Color System Sample",
       "width": 1000,
       "height": 1423,
-      "caption": "<strong>Color System:</strong> The support color palette — green, yellow, blue, red — plus a full grayscale range. Each swatch includes the name, hex code, and RGB value."
+      "caption": "<strong>Color System:</strong> The support color palette. Green, yellow, blue, red, plus a full grayscale range. Each swatch includes the name, hex code, and RGB value."
     },
     {
       "src": "/images/tremor-system/Type-Styles.jpg",
@@ -31,14 +31,14 @@
       "alt": "Design System Font Family Guide Sample",
       "width": 1000,
       "height": 1423,
-      "caption": "<strong>Font Family Guide:</strong> Open Sans and Open Sans Condensed — available weights and styles documented with numeric and alphabetic examples."
+      "caption": "<strong>Font Family Guide:</strong> Open Sans and Open Sans Condensed. Available weights and styles documented with numeric and alphabetic examples."
     },
     {
       "src": "/images/tremor-system/Example-Content.jpg",
       "alt": "Design System Layout Variations Sample",
       "width": 1000,
       "height": 1423,
-      "caption": "<strong>Typographic and Layout Variations:</strong> Layout explorations testing readability, alignment, and spacing — full-width and multi-column options across different content types."
+      "caption": "<strong>Typographic and Layout Variations:</strong> Layout explorations testing readability, alignment, and spacing. Full-width and multi-column options across different content types."
     },
     {
       "src": "/images/tremor-system/Elevation.jpg",

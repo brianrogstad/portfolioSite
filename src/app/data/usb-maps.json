@@ -3,21 +3,21 @@
   "title": "USB Flow Samples",
   "category": "Information Architecture",
   "description": "UX documentation for US Bancorp: error handling maps for client-side and server-side failures, onboarding flows, and design system planning diagrams.",
-  "content": "<p class=\"text-container\">A set of UX documentation and flow maps I put together for US Bancorp. The work covered error handling — mapping out client-side and server-side failure states, the UI responses for each, and how users get unblocked. I also mapped onboarding flows and design system planning diagrams to keep the broader team aligned on structure and decisions.</p>",
+  "content": "<p class=\"text-container\">A set of UX documentation and flow maps I put together for US Bancorp. The work covered error handling. Mapping out client-side and server-side failure states, the UI responses for each, and how users get unblocked. I also mapped onboarding flows and design system planning diagrams to keep the broader team aligned on structure and decisions.</p>",
   "images": [
     {
       "src": "/images/usb-maps/map4.jpg",
       "alt": "Screenshot of the Error Handling Flowchart",
       "width": 0,
       "height": 0,
-      "caption": "<strong>Error Handling Flow:</strong> A flowchart mapping client-side (4xx) and server-side (5xx) error states with color-coded decision branches — red for errors, green for success, yellow for warnings. Each path leads to a UI example with a specific error message, corrective action, and supporting iconography."
+      "caption": "<strong>Error Handling Flow:</strong> A flowchart mapping client-side (4xx) and server-side (5xx) error states with color-coded decision branches. Red for errors, green for success, yellow for warnings. Each path leads to a UI example with a specific error message, corrective action, and supporting iconography."
     },
     {
       "src": "/images/usb-maps/map3.jpg",
       "alt": "Screenshot of the Design System Planning Flow",
       "width": 1000,
       "height": 458,
-      "caption": "<strong>Design System Planning Flow:</strong> Planning documentation for the component library — style maps for buttons, modals, and inputs across primary, secondary, and floating variants, plus dark and light mode theming. Step-by-step diagrams track system integration decisions and include notes on the reasoning behind key calls."
+      "caption": "<strong>Design System Planning Flow:</strong> Planning documentation for the component library. Style maps for buttons, modals, and inputs across primary, secondary, and floating variants, plus dark and light mode theming. Step-by-step diagrams track system integration decisions and include notes on the reasoning behind key calls."
     },
     {
       "src": "/images/usb-maps/map5.jpg",

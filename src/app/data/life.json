@@ -3,7 +3,7 @@
   "title": "Observational Sketches",
   "category": "Sketches",
   "description": "Pencil sketches drawn from direct observation: people in casual poses, a classmate bent over their work, and animals studied from life.",
-  "content": "<p class=\"text-container\">Pencil sketches from observational drawing sessions — people in casual poses, a classmate at work, dogs and other animals drawn from life. All black and white, all done from direct observation.</p>",
+  "content": "<p class=\"text-container\">Pencil sketches from observational drawing sessions. People in casual poses, a classmate at work, dogs and other animals drawn from life. All black and white, all done from direct observation.</p>",
   "images": [
     {
       "src": "/images/life-drawings/life-drawings-1.jpg",
@@ -17,21 +17,21 @@
       "alt": "Collection of pencil studies of people in casual poses, seated, standing and leaning",
       "width": 1000,
       "height": 750,
-      "caption": "<strong>Studies of Human Figures:</strong> Quick studies of people in casual poses — seated, standing, leaning. Drawn from observation, minimal detail."
+      "caption": "<strong>Studies of Human Figures:</strong> Quick studies of people in casual poses. Seated, standing, leaning. Drawn from observation, minimal detail."
     },
     {
       "src": "/images/life-drawings/life-drawings-8.jpg",
       "alt": "Collection of pencil sketches of one dog, a frontal portrait and several resting poses",
       "width": 1000,
       "height": 750,
-      "caption": "<strong>Dog Portraits and Postures:</strong> A few sketches of the same dog — frontal portrait and a couple of resting poses."
+      "caption": "<strong>Dog Portraits and Postures:</strong> A few sketches of the same dog. Frontal portrait and a couple of resting poses."
     },
     {
       "src": "/images/life-drawings/life-drawings-9.jpg",
       "alt": "Collection of pencil sketches of animals, including rodents, rabbits, birds, monkeys and dogs",
       "width": 1000,
       "height": 750,
-      "caption": "<strong>Diverse Animal Studies:</strong> Rodents, rabbits, birds, monkeys, dogs — each drawn in whatever pose they happened to be in."
+      "caption": "<strong>Diverse Animal Studies:</strong> Rodents, rabbits, birds, monkeys, dogs. Each drawn in whatever pose they happened to be in."
     }
   ]
 }

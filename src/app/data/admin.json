@@ -3,7 +3,7 @@
   "title": "Workflow Admin Application",
   "category": "Information Architecture",
   "description": "A workflow administration tool for FindLaw organization admins: build linear approval workflows, configuring the required data and review logic at each step.",
-  "content": "<p class=\"text-container\">A workflow administration tool I designed for organization administrators at FindLaw. It lets admins build custom linear workflows for processing member submissions — configuring each step with its own required data and review logic, from submission through to completion.</p>",
+  "content": "<p class=\"text-container\">A workflow administration tool I designed for organization administrators at FindLaw. It lets admins build custom linear workflows for processing member submissions, configuring each step with its own required data and review logic, from submission through to completion.</p>",
   "images": [
     {
       "src": "/images/admin/admin-2.jpg",
@@ -17,7 +17,7 @@
       "alt": "Story map showing workflow planning",
       "width": 1000,
       "height": 495,
-      "caption": "<strong>Structured Planning:</strong> A user story map I put together as the project moved from discovery into design. Identifying epics, personas, and user stories as a team is one of the most useful parts of the process — it surfaces alignment problems early."
+      "caption": "<strong>Structured Planning:</strong> A user story map I put together as the project moved from discovery into design. Identifying epics, personas, and user stories as a team is one of the most useful parts of the process. It surfaces alignment problems early."
     },
     {
       "src": "/images/admin/admin-3.jpg",
@@ -31,7 +31,7 @@
       "alt": "Final application screenshot",
       "width": 1000,
       "height": 495,
-      "caption": "<strong>Advanced Customization:</strong> The final application. One of the trickier design problems was avoiding an overly prescriptive data model — each workflow step needed its own configurable set of required fields. I built a wizard tool so any step type could be configured without building a separate editing experience for each one."
+      "caption": "<strong>Advanced Customization:</strong> The final application. One of the trickier design problems was avoiding an overly prescriptive data model, each workflow step needed its own configurable set of required fields. I built a wizard tool so any step type could be configured without building a separate editing experience for each one."
     }
   ]
 }

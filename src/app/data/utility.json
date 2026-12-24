@@ -3,7 +3,7 @@
   "title": "Tremor Admin UI Design",
   "category": "UI Design",
   "description": "Admin interface design for Tremor's platform: account management, user onboarding, auction setup, and settings built around clear form structure.",
-  "content": "<p class=\"text-container\">I designed the admin interface for Tremor's platform — account management, user onboarding, auction setup, and account settings. The focus was on clear form structure, consistent visual feedback, and navigation that doesn't get in the way of repetitive admin work. <i>Note that these are only a few samples of the whole project.</i></p>",
+  "content": "<p class=\"text-container\">I designed the admin interface for Tremor's platform. Account management, user onboarding, auction setup, and account settings. The focus was on clear form structure, consistent visual feedback, and navigation that doesn't get in the way of repetitive admin work. <i>Note that these are only a few samples of the whole project.</i></p>",
   "images": [
     {
       "src": "/images/utility/utility1.jpg",
@@ -17,7 +17,7 @@
       "alt": "Tremor Admin UI Account Settings Layout",
       "width": 1000,
       "height": 903,
-      "caption": "<strong>Account Settings:</strong> Profile overview (read-only with an edit trigger), authorization options (password, 2FA, deactivation), platform preferences (language, time zone, decimal format), and notification toggles — all in one page with color-coded action buttons."
+      "caption": "<strong>Account Settings:</strong> Profile overview (read-only with an edit trigger), authorization options (password, 2FA, deactivation), platform preferences (language, time zone, decimal format), and notification toggles, all in one page with color-coded action buttons."
     },
     {
       "src": "/images/utility/utility3.jpg",

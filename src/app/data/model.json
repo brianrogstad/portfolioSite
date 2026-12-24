@@ -3,7 +3,7 @@
   "title": "Model Session Drawings",
   "category": "Sketches",
   "description": "Charcoal and pencil drawings from live model sessions, ranging from long shaded poses to quick gesture studies focused on posture and proportion.",
-  "content": "<p class=\"text-container\">Charcoal and pencil drawings from live model sessions. Some are longer poses with more detail and shading; others are quick gesture studies, a few minutes each. Most figures have no facial detail — the focus stays on posture and proportion.</p>",
+  "content": "<p class=\"text-container\">Charcoal and pencil drawings from live model sessions. Some are longer poses with more detail and shading; others are quick gesture studies, a few minutes each. Most figures have no facial detail. The focus stays on posture and proportion.</p>",
   "images": [
     {
       "src": "/images/model-sessions/model-1.jpg",
@@ -24,7 +24,7 @@
       "alt": "Three quick gesture sketches of seated and standing figures, lightly shaded",
       "width": 1000,
       "height": 678,
-      "caption": "<strong>Triad of Gestural Poses:</strong> Three quick sketches — seated and standing figures, light shading, minimal line work."
+      "caption": "<strong>Triad of Gestural Poses:</strong> Three quick sketches. Seated and standing figures, light shading, minimal line work."
     },
     {
       "src": "/images/model-sessions/model-4.jpg",
@@ -38,7 +38,7 @@
       "alt": "Four quick gesture drawings: standing, seated, leaning and reclining poses",
       "width": 1000,
       "height": 678,
-      "caption": "<strong>Dynamic Gestures:</strong> Four quick poses — standing, seated, leaning, reclining. Fluid lines, very little shading."
+      "caption": "<strong>Dynamic Gestures:</strong> Four quick poses. Standing, seated, leaning, reclining. Fluid lines, very little shading."
     }
   ]
 }

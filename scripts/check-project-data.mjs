@@ -6,6 +6,9 @@
  * generated sentence (see project-description.ts) and ships machine-assembled
  * copy as the line that represents the work in search results and link
  * previews. Runs as `prebuild`.
+ *
+ * Also fails on an em dash in any data file: none belongs in the site's words
+ * (voice.md), and two rewrites have brought them back after a sweep.
  */
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -111,6 +114,11 @@ try {
 
 for (const warning of warnings) {
   console.warn(`check-project-data: warning: ${warning}`);
+}
+
+for (const file of (await readdir(dataDir)).filter((f) => f.endsWith('.json')).sort()) {
+  const count = (await readFile(path.join(dataDir, file), 'utf8')).match(/\u2014|\\u2014|&mdash;/g);
+  if (count) errors.push(`${file}: ${count.length} em dash(es). Use a comma or a period.`);
 }
 
 if (errors.length > 0) {

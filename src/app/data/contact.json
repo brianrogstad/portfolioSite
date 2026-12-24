@@ -10,7 +10,7 @@
       "alt": "Screenshot of the Contacts Application: the list of contact cards",
       "width": 1000,
       "height": 498,
-      "caption": "<strong>Dashboard Screen:</strong> The main contacts view — card layout showing name, company, email, phone, and document ID for each contact. Edit and delete controls are in the top-right of each card. The header shows the total contact count."
+      "caption": "<strong>Dashboard Screen:</strong> The main contacts view. Card layout showing name, company, email, phone, and document ID for each contact. Edit and delete controls are in the top-right of each card. The header shows the total contact count."
     },
     {
       "src": "/images/contact/contact-2.jpg",
@@ -24,7 +24,7 @@
       "alt": "Screenshot of the Contacts Application: the list after a third contact was added",
       "width": 1000,
       "height": 498,
-      "caption": "<strong>New Contact Added:</strong> The same split-screen view after adding a contact — the right panel now shows three cards and the header count has updated. The form stays open for consecutive entries."
+      "caption": "<strong>New Contact Added:</strong> The same split-screen view after adding a contact. The right panel now shows three cards and the header count has updated. The form stays open for consecutive entries."
     }
   ]
 }

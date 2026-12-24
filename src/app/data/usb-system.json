@@ -3,35 +3,35 @@
   "title": "USB Design System Samples",
   "category": "UI Design",
   "description": "A multi-brand design system built in Figma for US Bancorp, where a single variable swap pushes color, type, and component changes across every downstream file.",
-  "content": "<p class=\"text-container\">I built a multi-brand design system in Figma for US Bancorp using collections and variables for theming. The system covers color tokens, typography, and a component library — structured so a single variable swap pushes brand changes across everything downstream. <i>Note that these are only a few samples of the whole project.</i></p>",
+  "content": "<p class=\"text-container\">I built a multi-brand design system in Figma for US Bancorp using collections and variables for theming. The system covers color tokens, typography, and a component library, structured so a single variable swap pushes brand changes across everything downstream. <i>Note that these are only a few samples of the whole project.</i></p>",
   "images": [
     {
       "src": "/images/usb-system/usbsystem1.jpg",
       "alt": "Brand Style Map Interface",
       "width": 1000,
       "height": 678,
-      "caption": "<strong>Brand Style Map Configuration:</strong> The token management layer showing multiple brand variants — heading colors, logo color maps, header settings, and interactive states. Each brand maps to the same variable structure (Brand ID, blues, purples, accents) so the component library inherits brand changes without touching individual components."
+      "caption": "<strong>Brand Style Map Configuration:</strong> The token management layer showing multiple brand variants. Heading colors, logo color maps, header settings, and interactive states. Each brand maps to the same variable structure (Brand ID, blues, purples, accents) so the component library inherits brand changes without touching individual components."
     },
     {
       "src": "/images/usb-system/usbsystem2.jpg",
       "alt": "Base Colors Design System Documentation",
       "width": 1000,
       "height": 678,
-      "caption": "<strong>Color System:</strong> The full color token library — a neutral grayscale scale, status colors (danger, success, info, warning), interactive button states, and brand-specific palettes for each client (Fidelity, Acme Windstone, etc.) in lightened, standard, and darkened variants."
+      "caption": "<strong>Color System:</strong> The full color token library. A neutral grayscale scale, status colors (danger, success, info, warning), interactive button states, and brand-specific palettes for each client (Fidelity, Acme Windstone, etc.) in lightened, standard, and darkened variants."
     },
     {
       "src": "/images/usb-system/usbsystem3.jpg",
       "alt": "Brand Assets and Logo Library",
       "width": 1000,
       "height": 678,
-      "caption": "<strong>Brand Asset Library:</strong> Logos and brand marks organized for use across the system — Fidelity, Cardmember Service, Acme United, Harley-Davidson Visa, and browser compatibility icons. All assets are maintained here so component theming pulls from a single source."
+      "caption": "<strong>Brand Asset Library:</strong> Logos and brand marks organized for use across the system. Fidelity, Cardmember Service, Acme United, Harley-Davidson Visa, and browser compatibility icons. All assets are maintained here so component theming pulls from a single source."
     },
     {
       "src": "/images/usb-system/usbsystem4.jpg",
       "alt": "Notification Component System",
       "width": 1000,
       "height": 678,
-      "caption": "<strong>Notification Component Variations:</strong> The four notification types — Info, Success, Error, and Warning — each with consistent structure: status icon, message content, and close button. Shown in both standard and margin-spaced layout variants."
+      "caption": "<strong>Notification Component Variations:</strong> The four notification types. Info, Success, Error, and Warning, each with consistent structure: status icon, message content, and close button. Shown in both standard and margin-spaced layout variants."
     },
     {
       "src": "/images/usb-system/usbsystem5.jpg",
@@ -45,21 +45,21 @@
       "alt": "Typography Headings System",
       "width": 1000,
       "height": 678,
-      "caption": "<strong>Typography Scale:</strong> The headings component across 72 variants, shown in a 3x2 grid — H1 through H4 at each size with consistent spacing and visual rhythm across brand applications."
+      "caption": "<strong>Typography Scale:</strong> The headings component across 72 variants, shown in a 3x2 grid. H1 through H4 at each size with consistent spacing and visual rhythm across brand applications."
     },
     {
       "src": "/images/usb-system/usbsystem7.jpg",
       "alt": "Link Card Component Variations",
       "width": 1000,
       "height": 678,
-      "caption": "<strong>Link Card Component Library:</strong> Grid of Link Card variants — white rounded cards with teal headings, gray body text, and right-facing chevrons. Variations cover different content lengths, optional metric badges, date stamps, and superscript annotations."
+      "caption": "<strong>Link Card Component Library:</strong> Grid of Link Card variants. White rounded cards with teal headings, gray body text, and right-facing chevrons. Variations cover different content lengths, optional metric badges, date stamps, and superscript annotations."
     },
     {
       "src": "/images/usb-system/usbsystem8.jpg",
       "alt": "Global Header Component System",
       "width": 1000,
       "height": 678,
-      "caption": "<strong>Global Header System:</strong> Header documentation across five brand variants — Acme United, Harley-Davidson Visa, Fidelity, Cardmember Service, and bank. Each shows full navigation structure, utility links, responsive mobile states with hamburger menus, and a component breakdown of Upper and Lower Header sections."
+      "caption": "<strong>Global Header System:</strong> Header documentation across five brand variants. Acme United, Harley-Davidson Visa, Fidelity, Cardmember Service, and bank. Each shows full navigation structure, utility links, responsive mobile states with hamburger menus, and a component breakdown of Upper and Lower Header sections."
     }
   ]
 }
