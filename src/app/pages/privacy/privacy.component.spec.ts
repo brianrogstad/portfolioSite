@@ -10,6 +10,7 @@ describe('PrivacyComponent', () => {
     expect(text).toContain('Google Analytics');
     expect(text).toContain('G-B0Y95T7EJM');
     expect(text).toContain('cookies');
+    expect(text).toContain('the type of error is sent too');
   });
 
   it('tells visitors how to opt out', () => {
@@ -20,6 +21,7 @@ describe('PrivacyComponent', () => {
       'a[href^="https://tools.google.com/dlpage/gaoptout"]',
     );
     expect(optOut).toBeTruthy();
+    expect(fixture.nativeElement.textContent).toContain('the page view is still counted');
   });
 
   it('has exactly one h1', () => {

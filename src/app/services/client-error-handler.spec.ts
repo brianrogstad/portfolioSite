@@ -25,26 +25,24 @@ describe('ClientErrorHandler', () => {
     handler.handleError(new TypeError('boom at card'));
 
     expect(gtag).toHaveBeenCalledOnceWith('event', 'exception', {
-      description: 'TypeError: boom at card',
+      description: 'TypeError',
       fatal: false,
     });
     expect(console.error).toHaveBeenCalled();
   });
 
-  it('unwraps a rejected promise reason and truncates long descriptions', () => {
+  it('unwraps a rejected promise reason and sends its type, never its message', () => {
     const handler = build(true);
-    handler.handleError({ rejection: new Error('x'.repeat(300)) });
+    handler.handleError({ rejection: new RangeError('someone@example.com') });
 
-    const payload = gtag.calls.mostRecent().args[2];
-    expect(payload.description.startsWith('Error: xxx')).toBeTrue();
-    expect(payload.description.length).toBe(150);
+    expect(gtag.calls.mostRecent().args[2].description).toBe('RangeError');
   });
 
-  it('describes a non-Error throw', () => {
+  it('keeps the text of a non-Error throw off the wire', () => {
     const handler = build(true);
     handler.handleError('plain string');
 
-    expect(gtag.calls.mostRecent().args[2].description).toBe('plain string');
+    expect(gtag.calls.mostRecent().args[2].description).toBe('Unknown');
   });
 
   it('still logs when gtag is absent (SSR, blocked script)', () => {
@@ -86,8 +84,8 @@ describe('ClientErrorHandler', () => {
     app.destroy();
 
     expect(gtag.calls.allArgs()).toEqual([
-      ['event', 'exception', { description: 'TypeError: native timer', fatal: false }],
-      ['event', 'exception', { description: 'Error: nobody caught this', fatal: false }],
+      ['event', 'exception', { description: 'TypeError', fatal: false }],
+      ['event', 'exception', { description: 'Error', fatal: false }],
     ]);
   });
 });
