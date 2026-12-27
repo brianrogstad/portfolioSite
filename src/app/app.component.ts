@@ -1,9 +1,12 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
+  ElementRef,
   HostListener,
   PLATFORM_ID,
   inject,
+  signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
@@ -25,6 +28,8 @@ export interface NavItem {
 })
 export class AppComponent {
   private platformId = inject<object>(PLATFORM_ID);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private changeDetector = inject(ChangeDetectorRef);
 
   constructor() {
     // A route change swaps the whole main view; without this, focus stays on
@@ -33,6 +38,10 @@ export class AppComponent {
   }
 
   mobileMenuOpen = false;
+  // The closed drawer is only moved off screen, so it is made inert to leave
+  // the tab order and the accessibility tree.
+  readonly drawerInert = signal(true);
+  private menuOpener: HTMLElement | null = null;
   openDropdownLabel: string | null = null;
   forceClosedDropdown: string | null = null;
   startYear = 2009;
@@ -45,8 +54,17 @@ export class AppComponent {
   @HostListener('window:resize')
   onResize() {
     if (isPlatformBrowser(this.platformId) && window.innerWidth > this.DESKTOP_BREAKPOINT) {
-      this.mobileMenuOpen = false;
+      this.closeMenu();
     }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (!this.mobileMenuOpen) return;
+    this.closeMenu();
+    // The opener is display:none until the menu-open class is gone.
+    this.changeDetector.detectChanges();
+    this.menuOpener?.focus();
   }
 
   get yearRange(): string {
@@ -86,16 +104,33 @@ export class AppComponent {
 
   openMobileMenu(event: Event) {
     event.preventDefault();
+    this.menuOpener = event.currentTarget as HTMLElement | null;
     this.mobileMenuOpen = true;
+    this.drawerInert.set(false);
   }
 
   closeMobileMenu(event: Event) {
     event.preventDefault();
-    this.mobileMenuOpen = false;
+    this.closeMenu();
   }
 
   closeMenu() {
+    if (!this.mobileMenuOpen) return;
     this.mobileMenuOpen = false;
+    void this.inertAfterSlideOut();
+  }
+
+  /**
+   * Inert elements also lose :hover, so going inert at once would drop the
+   * highlight on a tapped link while the drawer is still on screen.
+   */
+  private async inertAfterSlideOut() {
+    // Renders the closed class so the slide-out exists to be waited on.
+    this.changeDetector.detectChanges();
+    const drawer = this.host.nativeElement.querySelector('#mobile-menu');
+    await Promise.allSettled(drawer?.getAnimations().map((a) => a.finished) ?? []);
+    // Reopened while it was sliding out.
+    if (!this.mobileMenuOpen) this.drawerInert.set(true);
   }
 
   openDropdown(label: string) {

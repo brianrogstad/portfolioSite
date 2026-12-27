@@ -170,6 +170,76 @@ describe('AppComponent', () => {
       expect(fixture.componentInstance.mobileMenuOpen).toBeFalse();
     });
 
+    const render = () => {
+      const fixture = TestBed.createComponent(AppComponent);
+      // Attached, so focus() and the drawer's CSS transition behave as on the page.
+      document.body.appendChild(fixture.nativeElement);
+      fixture.detectChanges();
+      const compiled = fixture.nativeElement as HTMLElement;
+      const drawer = compiled.querySelector('#mobile-menu') as HTMLElement;
+      const open = compiled.querySelector('button.open-menu') as HTMLButtonElement;
+      const close = compiled.querySelector('button.close-menu') as HTMLButtonElement;
+      const slidOut = async () => {
+        await Promise.allSettled(drawer.getAnimations().map((a) => a.finished));
+        await fixture.whenStable();
+        fixture.detectChanges();
+      };
+      return { fixture, app: fixture.componentInstance, compiled, drawer, open, close, slidOut };
+    };
+    const pressEscape = () =>
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+
+    it('keeps the closed drawer inert, and only the closed one', async () => {
+      const { fixture, drawer, open, close, slidOut } = render();
+      expect(drawer.inert).toBeTrue();
+
+      open.click();
+      fixture.detectChanges();
+      expect(drawer.inert).toBeFalse();
+
+      close.click();
+      await slidOut();
+      expect(drawer.inert).toBeTrue();
+      fixture.nativeElement.remove();
+    });
+
+    it('stays reachable when reopened before it has slid out', async () => {
+      const { fixture, drawer, open, close, slidOut } = render();
+      open.click();
+      close.click();
+      open.click();
+      await slidOut();
+      expect(drawer.inert).toBeFalse();
+      fixture.nativeElement.remove();
+    });
+
+    it('is inert again after a resize to desktop closes it', async () => {
+      const { fixture, drawer, open, slidOut } = render();
+      open.click();
+      spyOnProperty(window, 'innerWidth').and.returnValue(1400);
+      window.dispatchEvent(new Event('resize'));
+      await slidOut();
+      expect(drawer.inert).toBeTrue();
+      fixture.nativeElement.remove();
+    });
+
+    it('closes on Escape and returns focus to the opener', async () => {
+      const { fixture, app, drawer, open, slidOut } = render();
+      // The opener is display:none at the runner's width, so spy on focus().
+      const focus = spyOn(open, 'focus');
+
+      pressEscape();
+      expect(focus).not.toHaveBeenCalled();
+
+      open.click();
+      pressEscape();
+      expect(app.mobileMenuOpen).toBeFalse();
+      expect(focus).toHaveBeenCalled();
+      await slidOut();
+      expect(drawer.inert).toBeTrue();
+      fixture.nativeElement.remove();
+    });
+
     it('closes on resize past the desktop breakpoint, and stays open below it', () => {
       const fixture = TestBed.createComponent(AppComponent);
       const app = fixture.componentInstance;

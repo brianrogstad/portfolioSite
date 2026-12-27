@@ -138,7 +138,12 @@
     </nav>
   </header>
 
-  <nav id="mobile-menu" class="project-nav" aria-label="Mobile">
+  <nav
+    id="mobile-menu"
+    class="project-nav"
+    aria-label="Mobile"
+    [attr.inert]="drawerInert() ? '' : null"
+  >
     <ul>
       <li>
         <a
