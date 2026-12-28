@@ -41,6 +41,8 @@ jobs:
         with:
           # Not whatever master points at by the time this runs.
           ref: ${{ env.SHA }}
+          # sitemap.xml's lastmod dates come from the history.
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4

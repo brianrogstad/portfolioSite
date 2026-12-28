@@ -1,6 +1,7 @@
 /**
  * Fails the build when a URL advertised in sitemap.xml has no prerendered file
- * in the build output, or resolves to the SPA fallback.
+ * in the build output, or resolves to the SPA fallback, and when a built
+ * project page is missing from the sitemap by accident.
  *
  * GitHub Pages serves whatever file is at the requested path and falls through
  * to 404.html otherwise — and 404.html carries a 404 status. Every project
@@ -14,7 +15,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const browserDistDir = path.join(root, 'dist', 'portfolio-site', 'browser');
+const browserDistDir =
+  process.env.SITE_DIST_DIR || path.join(root, 'dist', 'portfolio-site', 'browser');
 const sitemapPath = path.join(browserDistDir, 'sitemap.xml');
 const dataDir = path.join(root, 'src', 'app', 'data');
 
@@ -135,26 +137,46 @@ function decodeEntities(value) {
     .replace(/&amp;/g, '&');
 }
 
+// Every prerendered project page is either in the sitemap or named here as
+// left out on purpose: sub-pages that no page on the site links to.
+const UNLISTED_ON_PURPOSE = new Set([
+  'admin',
+  'bpm',
+  'contact',
+  'earth',
+  'emails',
+  'legal',
+  'mobile',
+  'model',
+  'proto',
+  'reference',
+  'reflow',
+  'tremor-maps',
+  'tremor-system',
+  'usb-maps',
+  'usb-system',
+  'usb-wireframes',
+  'utility',
+]);
+
+const prerendered = await readdir(path.join(browserDistDir, 'projects'), {
+  withFileTypes: true,
+}).catch(() => []);
+const listed = new Set(projectPaths.map((p) => p.replace(/^\/projects\//, '').replace(/\/$/, '')));
+for (const entry of prerendered) {
+  if (entry.isDirectory() && !listed.has(entry.name) && !UNLISTED_ON_PURPOSE.has(entry.name)) {
+    errors.push(
+      `/projects/${entry.name}/ is built but not in sitemap.xml ` +
+        '(list it, or add it to UNLISTED_ON_PURPOSE)',
+    );
+  }
+}
+
 if (errors.length > 0) {
   console.error(`\ncheck-sitemap-routes: ${errors.length} problem(s):\n`);
   for (const error of errors) console.error(`  - ${error}`);
   console.error('');
   process.exit(1);
-}
-
-// Advisory only: prerendered project pages that no sitemap entry advertises.
-const prerendered = await readdir(path.join(browserDistDir, 'projects'), {
-  withFileTypes: true,
-}).catch(() => []);
-const listed = new Set(projectPaths.map((p) => p.replace(/^\/projects\//, '').replace(/\/$/, '')));
-const unlisted = prerendered
-  .filter((entry) => entry.isDirectory() && !listed.has(entry.name))
-  .map((entry) => entry.name);
-if (unlisted.length > 0) {
-  console.log(
-    `check-sitemap-routes: ${unlisted.length} prerendered project page(s) not in sitemap.xml ` +
-      `(sub-pages, listed intentionally or not): ${unlisted.join(', ')}`,
-  );
 }
 
 console.log(`check-sitemap-routes: all ${locs.length} sitemap URLs resolve to prerendered HTML`);
