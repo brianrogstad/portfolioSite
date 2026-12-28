@@ -55,3 +55,7 @@ Thumbs.db
 
 # Smaller image copies, written by scripts/generate-image-variants.mjs
 /public/images/sized/
+
+# Local environment files never ship with the repo
+.env
+.env.*

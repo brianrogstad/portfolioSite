@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run lint:styles
+      # A high or critical advisory in what ships holds the deploy.
+      - run: npm audit --omit=dev --audit-level=high
 
   test:
     runs-on: ubuntu-latest
