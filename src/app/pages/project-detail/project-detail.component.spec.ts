@@ -80,7 +80,7 @@ describe('ProjectDetailComponent', () => {
       expect(h1).toBeTruthy();
       expect(h1.textContent?.trim()).toBe('Version Seven');
 
-      const live = fixture.nativeElement.querySelector('[aria-live="polite"]') as HTMLElement;
+      const live = fixture.nativeElement.querySelector('[aria-busy][aria-live]') as HTMLElement;
       expect(live).toBeTruthy();
       expect(live.getAttribute('aria-busy')).toBe('true');
       expect(live.querySelector('.project-loading')?.textContent).toContain(

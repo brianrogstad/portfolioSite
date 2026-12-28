@@ -49,6 +49,8 @@ export class ProjectDetailComponent implements OnInit {
   project?: ProjectDetail;
   projectId = '';
   loading = true;
+  /** Said by the live region when a client-side load finishes. */
+  loadStatus = '';
   /**
    * True when the project's data failed to load (a rejected import: offline,
    * a dropped chunk, a bad deploy). Distinct from `project === undefined`
@@ -99,6 +101,7 @@ export class ProjectDetailComponent implements OnInit {
     const load = ++this.currentLoad;
     const superseded = () => load !== this.currentLoad;
     this.loadFailed = false;
+    this.loadStatus = '';
 
     // Prerendered pages carry their project data; using it synchronously keeps
     // hydration on the server-rendered DOM instead of tearing it down to a
@@ -135,6 +138,7 @@ export class ProjectDetailComponent implements OnInit {
       .finally(() => {
         if (superseded()) return;
         this.loading = false;
+        if (this.project) this.loadStatus = `${this.project.title} loaded`;
         this.cdr.markForCheck();
       });
   }
