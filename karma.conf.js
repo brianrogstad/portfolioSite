@@ -1,13 +1,24 @@
 // Karma configuration file, see link for more information
 // https://karma-runner.github.io/1.0/config/configuration-file.html
 
+// Chrome on a Mac clones its whole app into the temp folder at every launch and only a clean quit
+// removes it. Karma kills Chrome, so each run left one. This switch stops the clone being made.
+const chromeLauncher = require('karma-chrome-launcher');
+const ChromeHeadless = chromeLauncher['launcher:ChromeHeadless'][1];
+function ChromeHeadlessWithoutClone(baseBrowserDecorator, args) {
+  const flags = [...(args?.flags ?? []), '--disable-features=MacAppCodeSignClone'];
+  ChromeHeadless.call(this, baseBrowserDecorator, { ...args, flags });
+}
+ChromeHeadlessWithoutClone.prototype = ChromeHeadless.prototype;
+ChromeHeadlessWithoutClone.$inject = ChromeHeadless.$inject;
+
 module.exports = function (config) {
   config.set({
     basePath: '',
     frameworks: ['jasmine', '@angular-devkit/build-angular'],
     plugins: [
       require('karma-jasmine'),
-      require('karma-chrome-launcher'),
+      { ...chromeLauncher, 'launcher:ChromeHeadless': ['type', ChromeHeadlessWithoutClone] },
       require('karma-jasmine-html-reporter'),
       require('karma-coverage'),
       require('@angular-devkit/build-angular/plugins/karma'),
