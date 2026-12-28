@@ -110,6 +110,35 @@ describe('ProjectDetailComponent', () => {
     expect(params$.observed).toBeTrue();
   });
 
+  it('offers copies by width and keeps the original <img>, for media and legacy images', async () => {
+    const src = '/images/version-seven/version-seven-10.png';
+    const shapes: Partial<ProjectDetail>[] = [
+      {
+        media: [
+          { type: 'image', src, alt: 'a' },
+          { type: 'video', src: '/videos/clip.mp4', alt: 'v' },
+        ],
+      },
+      { images: [{ src, alt: 'a' }] },
+    ];
+
+    for (const [i, shape] of shapes.entries()) {
+      getProjectSpy.and.resolveTo({ id: `s${i}`, title: 'S', category: 'UI Design', ...shape });
+      params$.next({ id: `s${i}` });
+      await fixture.whenStable();
+      fixture.detectChanges();
+
+      const el = fixture.nativeElement as HTMLElement;
+      const source = el.querySelector('picture source') as HTMLSourceElement;
+      expect(source.getAttribute('srcset')).toContain(
+        '/images/sized/version-seven/version-seven-10-640w.webp 640w',
+      );
+      expect(source.getAttribute('sizes')).toBe(component.imageSizes);
+      expect(el.querySelector('picture img')?.getAttribute('src')).toBe(src);
+      expect(el.querySelector('video source, video[srcset]')).toBeNull();
+    }
+  });
+
   describe('when the project data fails to load', () => {
     // A rejected import is an operational failure, not a missing project.
     // Reporting it as "doesn't exist" gives the wrong diagnosis and no way out.
