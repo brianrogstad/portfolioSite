@@ -13,12 +13,12 @@
   position: fixed;
   top: 0;
   transition:
-    left 0.3s ease,
-    padding 0.3s ease,
-    opacity 0.3s ease,
-    background-color 0.3s ease;
+    left $duration-slide $ease-standard,
+    padding $duration-slide $ease-standard,
+    opacity $duration-slide $ease-standard,
+    background-color $duration-slide $ease-standard;
   width: 100%;
-  z-index: 999;
+  z-index: $layer-header;
   border-bottom: 1px solid var(--header-border);
 }
 

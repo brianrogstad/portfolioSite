@@ -1,0 +1,28 @@
+// Radius, layer and motion tokens
+// =============================================================
+// Semantic names for every corner radius, stacking layer, duration and
+// easing curve. Variables only, so a component stylesheet can `@use` this
+// file without emitting CSS. Shadows and colors live in _colors.scss.
+
+// Corner radius
+$radius-hair: 2px; // rules, underlines, focus corners
+$radius-tag: 4px;
+$radius-media: 8px;
+$radius-panel: 12px;
+$radius-card: 1.25rem;
+$radius-skip-link: 0 0 6px 6px;
+
+// Stacking layers
+$layer-header: 999;
+$layer-nav: 9999;
+$layer-grain: 9999; // the page-wide texture overlay
+$layer-skip-link: 10000;
+
+// Motion
+$duration-quick: 0.15s;
+$duration-base: 0.2s;
+$duration-slide: 0.3s; // drawers, header, theme surfaces
+$duration-lift: 0.4s;
+$duration-zoom: 0.5s;
+$ease-standard: ease;
+$ease-lift: cubic-bezier(0.25, 0.46, 0.45, 0.94);

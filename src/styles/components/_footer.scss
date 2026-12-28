@@ -6,7 +6,7 @@
 
   align-items: center;
   background: var(--surface-inverse);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid $on-dark-divider;
   color: var(--text-on-dark);
   display: flex;
   flex-wrap: wrap;
@@ -58,7 +58,7 @@
   min-height: 24px;
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color 0.2s ease;
+  transition: color $duration-base $ease-standard;
 }
 
 .disclaimer a:hover,

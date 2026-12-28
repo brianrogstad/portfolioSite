@@ -5,7 +5,7 @@
   left: 0;
   overflow: hidden;
   position: absolute;
-  transition: left 0.3s ease;
+  transition: left $duration-slide $ease-standard;
   width: 100%;
 }
 
@@ -130,7 +130,7 @@
 
   img {
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: $radius-panel;
     width: 100%;
     height: auto;
   }
@@ -180,7 +180,7 @@
 .project-img {
   width: 100%;
   height: auto;
-  border-radius: 1.25rem;
+  border-radius: $radius-card;
 }
 
 // Social Nav
@@ -352,7 +352,7 @@
   .clients span {
     align-items: center;
     background: $snow;
-    border-radius: 8px;
+    border-radius: $radius-media;
     box-sizing: border-box;
     display: flex;
     justify-content: center;
@@ -372,7 +372,7 @@
 .hero-intro__meta a {
   color: var(--text-muted);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color $duration-base $ease-standard;
 
   &:hover {
     color: var(--accent);
@@ -395,7 +395,7 @@
   position: relative;
 
   h2 {
-    color: rgba(255, 255, 255, 0.7);
+    color: $on-dark-heading;
     margin-left: 0;
     margin-right: 0;
   }
@@ -407,35 +407,35 @@
   }
 
   .project-link:hover {
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+    box-shadow: $elevation-card-hover-on-dark;
   }
 
   .description {
     p {
-      color: rgba(255, 255, 255, 0.5);
+      color: $on-dark-muted;
     }
 
     h3 {
-      color: rgba(255, 255, 255, 0.9);
+      color: $on-dark-title;
     }
 
     a {
-      color: rgba(255, 255, 255, 0.6);
+      color: $on-dark-link;
     }
   }
 
   .project-card__body {
     h3 {
-      color: rgba(255, 255, 255, 0.9);
+      color: $on-dark-title;
     }
 
     p {
-      color: rgba(255, 255, 255, 0.55);
+      color: $on-dark-text;
     }
   }
 
   .project-card__links a {
-    color: rgba(255, 255, 255, 0.6);
+    color: $on-dark-link;
   }
 
   // Hover states grouped after all bare `a` rules above.
@@ -446,10 +446,10 @@
 
   .badge.badge-pill.badge-secondary,
   .tag {
-    border-color: rgba(255, 255, 255, 0.12);
+    border-color: $on-dark-border;
 
     // 0.5 (not 0.35) so tag text clears WCAG AA 4.5:1 on the inverse
     // surface (was 3.21:1); matches the dark-section body-text opacity.
-    color: rgba(255, 255, 255, 0.5);
+    color: $on-dark-muted;
   }
 }

@@ -83,7 +83,7 @@
   @include font-size(16);
 
   border: 0 none;
-  border-radius: 1.25rem;
+  border-radius: $radius-card;
   box-shadow: none;
   color: $white;
   display: block;
@@ -94,14 +94,14 @@
   padding: 0;
   text-decoration: none;
   transition:
-    transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    box-shadow 0.4s ease;
+    transform $duration-lift $ease-lift,
+    box-shadow $duration-lift $ease-standard;
 
   img {
-    border-radius: 1.25rem;
+    border-radius: $radius-card;
     transition:
-      transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-      opacity 0.3s ease;
+      transform $duration-zoom $ease-lift,
+      opacity $duration-slide $ease-standard;
 
     &:hover {
       opacity: 0.92;
@@ -110,7 +110,7 @@
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 16px 48px rgba(20, 20, 25, 0.08);
+    box-shadow: $elevation-card-hover;
 
     img {
       transform: scale(1.02);
@@ -124,7 +124,7 @@
     aspect-ratio: 538 / 368;
     background: var(--surface-raised);
     border: 1px solid var(--border);
-    border-radius: 1.25rem;
+    border-radius: $radius-card;
 
     .stub-label {
       font-family: $grotesk;
@@ -165,8 +165,8 @@
     font-weight: 500;
     letter-spacing: 0.01em;
     transition:
-      color 0.2s ease,
-      transform 0.2s ease;
+      color $duration-base $ease-standard,
+      transform $duration-base $ease-standard;
     display: inline-block;
 
     &:hover {
@@ -179,7 +179,7 @@
 .tag {
   background: transparent;
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: $radius-tag;
   color: var(--text-muted);
   font-family: $montserrat;
   font-size: 10px;
@@ -194,7 +194,7 @@
 .description .badge.badge-pill.badge-secondary {
   background: transparent;
   border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border-radius: $radius-tag;
   color: var(--text-muted);
   font-family: $montserrat;
   font-size: 10px;
@@ -231,7 +231,7 @@
   }
 
   .project-card__image {
-    border-radius: 1.25rem;
+    border-radius: $radius-card;
     overflow: hidden;
     margin-bottom: 20px;
 
@@ -244,8 +244,8 @@
       height: auto;
       display: block;
       transition:
-        transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-        opacity 0.3s ease;
+        transform $duration-zoom $ease-lift,
+        opacity $duration-slide $ease-standard;
     }
 
     &:hover img {
@@ -305,8 +305,8 @@
       letter-spacing: 0.01em;
       min-height: 24px;
       transition:
-        color 0.2s ease,
-        transform 0.2s ease;
+        color $duration-base $ease-standard,
+        transform $duration-base $ease-standard;
 
       &:hover {
         transform: translateY(-1px);

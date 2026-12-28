@@ -49,3 +49,38 @@ test('no conflicting legacy blue hex outside _tokens.scss', () => {
   );
   expect(hits).toEqual([]);
 });
+
+// Every stylesheet but the token files takes its color, radius, shadow, layer
+// and timing from a token.
+const stylesheets = (dir: string): string[] =>
+  readdirSync(dir).flatMap((f) => {
+    const p = path.join(dir, f);
+    if (statSync(p).isDirectory()) return stylesheets(p);
+    return /(?<!_tokens|_colors|_effects)\.scss$/.test(p) ? [p] : [];
+  });
+
+const offenders = (pattern: RegExp): string[] =>
+  stylesheets(path.resolve(__dirname, '..', 'src')).flatMap((p) =>
+    [...strip(readFileSync(p, 'utf8')).matchAll(pattern)].map(
+      (m) => `${path.basename(p)}: ${m[0]}`,
+    ),
+  );
+
+test('no raw color outside the token files', () => {
+  expect(offenders(/#[0-9a-f]{3,8}\b|\b(rgba?|hsla?)\(\s*[\d#]/gi)).toEqual([]);
+});
+
+test('no ad-hoc radius, shadow or layer value outside the token files', () => {
+  expect(offenders(/(border-radius|z-index|box-shadow):(?!\s*(\$|var\(|none\b))[^;]*;/g)).toEqual(
+    [],
+  );
+});
+
+test('no ad-hoc timing value outside the token files', () => {
+  // The 0.01ms durations are the reduced-motion override, not a design timing.
+  expect(
+    offenders(
+      /(transition|animation)(-duration|-delay)?:[^;]*(?<![\w$-])[\d.]*[1-9]m?s\b[^;]*;/g,
+    ).filter((hit) => !hit.includes('0.01ms')),
+  ).toEqual([]);
+});

@@ -3,7 +3,7 @@
 
 .main-nav {
   margin-left: auto;
-  z-index: 9999;
+  z-index: $layer-nav;
 
   ul {
     list-style: none;
@@ -46,7 +46,7 @@
     margin: 0;
     padding: 10px 20px;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color $duration-base $ease-standard;
 
     &.active {
       color: var(--text-heading);
@@ -115,8 +115,8 @@
     min-width: 200px;
     background: var(--surface-overlay);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 16px 48px rgba(20, 20, 25, 0.1);
+    border-radius: $radius-panel;
+    box-shadow: $elevation-dropdown;
     padding: 8px 0;
 
     a {
@@ -131,8 +131,8 @@
       align-items: center;
       white-space: nowrap;
       transition:
-        background 0.15s ease,
-        color 0.15s ease;
+        background $duration-quick $ease-standard,
+        color $duration-quick $ease-standard;
 
       &:hover {
         background: var(--surface-raised);

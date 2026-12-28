@@ -3,7 +3,7 @@
 
 .project-nav {
   background: var(--surface-inverse);
-  box-shadow: inset 10px 0 15px -5px rgba(0, 0, 0, 0.3);
+  box-shadow: $elevation-drawer-inset;
   display: none;
   height: 100%;
   left: 100%;
@@ -12,7 +12,7 @@
   padding: 0 2%;
   position: fixed;
   top: 0;
-  transition: left 0.3s ease;
+  transition: left $duration-slide $ease-standard;
   width: 40%;
 
   @include breakpoint(desktop) {
@@ -45,7 +45,7 @@
   li a {
     @include font-size(14);
 
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid $on-dark-rule;
     border-top: none;
     color: var(--text-on-dark-medium);
     display: block;
@@ -57,8 +57,8 @@
     text-align: left;
     text-decoration: none;
     transition:
-      color 0.2s ease,
-      background 0.2s ease;
+      color $duration-base $ease-standard,
+      background $duration-base $ease-standard;
 
     &:link,
     &:visited {
@@ -70,12 +70,12 @@
     }
 
     &:hover {
-      background: rgba(255, 255, 255, 0.05);
+      background: $on-dark-hover-wash;
       color: var(--text-on-dark-bright);
     }
 
     &:last-child {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid $on-dark-rule;
     }
   }
 }

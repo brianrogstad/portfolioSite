@@ -12,6 +12,23 @@ $mine-shaft: $charcoal;
 $tundora: $slate;
 $grey: $stone;
 
+// Elevation
+$elevation-dropdown: 0 16px 48px rgba($ink, 0.1);
+$elevation-card-hover: 0 16px 48px rgba($ink, 0.08);
+$elevation-card-hover-on-dark: 0 16px 48px rgba($black, 0.25);
+$elevation-drawer-inset: inset 10px 0 15px -5px rgba($black, 0.3);
+
+// Text and lines on the surfaces that stay dark in both themes
+$on-dark-title: rgba($white, 0.9);
+$on-dark-heading: rgba($white, 0.7);
+$on-dark-link: rgba($white, 0.6);
+$on-dark-text: rgba($white, 0.55);
+$on-dark-muted: rgba($white, 0.5);
+$on-dark-border: rgba($white, 0.12);
+$on-dark-divider: rgba($white, 0.06);
+$on-dark-rule: rgba($white, 0.05);
+$on-dark-hover-wash: rgba($white, 0.05);
+
 // ---------------------------------------------------------------
 // Design tokens — semantic CSS custom properties
 // Light theme on :root, dark theme via prefers-color-scheme
@@ -93,8 +110,8 @@ body {
   background-color: var(--surface-page);
   color: var(--text-body);
   transition:
-    background-color 0.3s,
-    color 0.3s;
+    background-color $duration-slide,
+    color $duration-slide;
 
   .primary {
     color: var(--accent);
