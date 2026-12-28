@@ -74,7 +74,7 @@
       rel="stylesheet"
     />
 
-    <!-- JSON-LD Person + ProfessionalService schema -->
+    <!-- JSON-LD Person, WebSite and ProfessionalService schema -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -105,6 +105,14 @@
               "https://x.com/B_Rogstad",
               "https://codepen.io/brogstad"
             ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://brianrogstad.com/#website",
+            "name": "Brian Rogstad",
+            "url": "https://brianrogstad.com/",
+            "inLanguage": "en-US",
+            "publisher": { "@id": "https://brianrogstad.com/#person" }
           },
           {
             "@type": "ProfessionalService",
