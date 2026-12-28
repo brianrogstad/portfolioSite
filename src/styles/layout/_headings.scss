@@ -62,8 +62,10 @@ h2 {
   }
 }
 
-// Project titles — editorial serif
-h3 {
+// Project titles — editorial serif. The not-found page's one line wears the
+// same type without claiming a heading level.
+h3,
+.lost__line {
   @include font-size(26);
 
   color: var(--text-heading);
