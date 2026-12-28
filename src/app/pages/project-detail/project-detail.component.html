@@ -62,7 +62,7 @@
             @if (item.type === 'image') {
               @if (i === 0) {
                 <picture>
-                  <source type="image/webp" [srcset]="item.src | toWebp" />
+                  <source type="image/webp" [srcset]="item.src | webpSrcset" [sizes]="imageSizes" />
                   <img
                     [src]="item.src"
                     [alt]="item.alt"
@@ -80,7 +80,11 @@
                      They mount once the page is idle and then lazy-load. -->
                 @defer (on idle) {
                   <picture>
-                    <source type="image/webp" [srcset]="item.src | toWebp" />
+                    <source
+                      type="image/webp"
+                      [srcset]="item.src | webpSrcset"
+                      [sizes]="imageSizes"
+                    />
                     <img
                       [src]="item.src"
                       [alt]="item.alt"
@@ -130,7 +134,7 @@
           <div class="image-container">
             @if (i === 0) {
               <picture>
-                <source type="image/webp" [srcset]="image.src | toWebp" />
+                <source type="image/webp" [srcset]="image.src | webpSrcset" [sizes]="imageSizes" />
                 <img
                   [src]="image.src"
                   [alt]="image.alt"
@@ -145,7 +149,11 @@
               <!-- Deferred for the same reason as the media gallery above. -->
               @defer (on idle) {
                 <picture>
-                  <source type="image/webp" [srcset]="image.src | toWebp" />
+                  <source
+                    type="image/webp"
+                    [srcset]="image.src | webpSrcset"
+                    [sizes]="imageSizes"
+                  />
                   <img
                     [src]="image.src"
                     [alt]="image.alt"

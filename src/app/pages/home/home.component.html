@@ -30,7 +30,7 @@
 <ng-template #cardImage let-image="image">
   @if (image.priority) {
     <picture>
-      <source type="image/webp" [srcset]="image.src | toWebp" />
+      <source type="image/webp" [srcset]="image.src | webpSrcset" [sizes]="cardSizes" />
       <img
         [width]="image.width || 538"
         [height]="image.height || 368"
@@ -44,7 +44,7 @@
   } @else {
     @defer (on idle) {
       <picture>
-        <source type="image/webp" [srcset]="image.src | toWebp" />
+        <source type="image/webp" [srcset]="image.src | webpSrcset" [sizes]="cardSizes" />
         <img
           [width]="image.width || 538"
           [height]="image.height || 368"

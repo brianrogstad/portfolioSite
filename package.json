@@ -4,8 +4,9 @@
   "license": "UNLICENSED",
   "scripts": {
     "ng": "ng",
+    "prestart": "node scripts/generate-image-variants.mjs",
     "start": "ng serve",
-    "prebuild": "node scripts/check-project-data.mjs",
+    "prebuild": "node scripts/check-project-data.mjs && node scripts/generate-image-variants.mjs",
     "build": "ng build",
     "postbuild": "node scripts/generate-github-pages-routes.mjs && node scripts/check-sitemap-routes.mjs",
     "watch": "ng build --watch --configuration development",
@@ -58,6 +59,7 @@
     "karma-jasmine-html-reporter": "~2.3.0",
     "lint-staged": "^16.3.0",
     "prettier": "^3.10.1",
+    "sharp": "^0.35.6",
     "stylelint": "^16.26.1",
     "stylelint-config-standard-scss": "^14.0.0",
     "stylelint-scss": "^6.14.0",

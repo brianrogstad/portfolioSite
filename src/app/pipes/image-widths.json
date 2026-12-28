@@ -1,0 +1,662 @@
+{
+  "/images/admin/admin-1.jpg": {
+    "width": 917,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/admin/admin-2.jpg": {
+    "width": 917,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/admin/admin-3.jpg": {
+    "width": 917,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/admin/admin-4.jpg": {
+    "width": 917,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/ana-journal/ana-journal-1.png": {
+    "width": 2520,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/ana-journal/ana-journal-2.png": {
+    "width": 2543,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/ana-journal/ana-journal-3.png": {
+    "width": 1376,
+    "widths": [
+      640,
+      800,
+      1200
+    ]
+  },
+  "/images/ana-journal/ana-journal-4.png": {
+    "width": 1358,
+    "widths": [
+      640,
+      800,
+      1200
+    ]
+  },
+  "/images/bpm/bpm-1.jpg": {
+    "width": 917,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/bpm/bpm-2.jpg": {
+    "width": 917,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/bpm/bpm-3.jpg": {
+    "width": 917,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/bpm/bpm-4.jpg": {
+    "width": 1920,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/bpm/bpm-5.jpg": {
+    "width": 1920,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/contact/contact-1.jpg": {
+    "width": 862,
+    "widths": [
+      640
+    ]
+  },
+  "/images/contact/contact-2.jpg": {
+    "width": 862,
+    "widths": [
+      640
+    ]
+  },
+  "/images/contact/contact-4.jpg": {
+    "width": 862,
+    "widths": [
+      640
+    ]
+  },
+  "/images/display-images/admin.jpg": {
+    "width": 820,
+    "widths": [
+      400,
+      540,
+      680
+    ]
+  },
+  "/images/display-images/anasjournal.jpg": {
+    "width": 820,
+    "widths": [
+      400,
+      540,
+      680
+    ]
+  },
+  "/images/display-images/leagueindex.jpg": {
+    "width": 547,
+    "widths": [
+      400
+    ]
+  },
+  "/images/display-images/life-drawings.jpg": {
+    "width": 525,
+    "widths": [
+      400
+    ]
+  },
+  "/images/display-images/logo-process.jpg": {
+    "width": 525,
+    "widths": [
+      400
+    ]
+  },
+  "/images/display-images/rough.jpg": {
+    "width": 820,
+    "widths": [
+      400,
+      540,
+      680
+    ]
+  },
+  "/images/display-images/system.jpg": {
+    "width": 820,
+    "widths": [
+      400,
+      540,
+      680
+    ]
+  },
+  "/images/display-images/usbsystem.jpg": {
+    "width": 820,
+    "widths": [
+      400,
+      540,
+      680
+    ]
+  },
+  "/images/display-images/versionseven2.jpg": {
+    "width": 820,
+    "widths": [
+      400,
+      540,
+      680
+    ]
+  },
+  "/images/legal/legal-1.jpg": {
+    "width": 760,
+    "widths": [
+      640
+    ]
+  },
+  "/images/legal/legal-2.jpg": {
+    "width": 760,
+    "widths": [
+      640
+    ]
+  },
+  "/images/legal/legal-3.jpg": {
+    "width": 760,
+    "widths": [
+      640
+    ]
+  },
+  "/images/life-drawings/life-drawings-1.jpg": {
+    "width": 940,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/life-drawings/life-drawings-2.jpg": {
+    "width": 940,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/life-drawings/life-drawings-8.jpg": {
+    "width": 940,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/life-drawings/life-drawings-9.jpg": {
+    "width": 940,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/mobile/mobile-1.jpg": {
+    "width": 917,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/mobile/mobile-2.jpg": {
+    "width": 917,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/model-sessions/model-1.jpg": {
+    "width": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/model-sessions/model-2.jpg": {
+    "width": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/model-sessions/model-3.jpg": {
+    "width": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/model-sessions/model-4.jpg": {
+    "width": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/model-sessions/model-5.jpg": {
+    "width": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/proto/map3.jpg": {
+    "width": 1017,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/proto/map4.jpg": {
+    "width": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/proto/map5.jpg": {
+    "width": 1840,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/reference-sketches/eye.jpg": {
+    "width": 807,
+    "widths": [
+      640
+    ]
+  },
+  "/images/reference-sketches/girl.jpg": {
+    "width": 761,
+    "widths": [
+      640
+    ]
+  },
+  "/images/reference-sketches/sculpture.jpg": {
+    "width": 966,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/reflow/reflow-1.jpg": {
+    "width": 1282,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/reflow/reflow-2.jpg": {
+    "width": 1264,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/reflow/reflow-3.jpg": {
+    "width": 1269,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/rough-sketches/rough-2.jpg": {
+    "width": 742,
+    "widths": [
+      640
+    ]
+  },
+  "/images/tremor-maps/map1.jpg": {
+    "width": 992,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/tremor-maps/map2.jpg": {
+    "width": 1446,
+    "widths": [
+      640,
+      800,
+      1200
+    ]
+  },
+  "/images/tremor-system/Elevation.jpg": {
+    "width": 1270,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/tremor-system/Example-Content.jpg": {
+    "width": 1300,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/tremor-system/Font-Families.jpg": {
+    "width": 1300,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/tremor-system/Project.jpg": {
+    "width": 1000,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/tremor-system/Type-Styles.jpg": {
+    "width": 1300,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/tremor-system/colors.jpg": {
+    "width": 1300,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "/images/usb-maps/map3.jpg": {
+    "width": 6917,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-maps/map4.jpg": {
+    "width": 3513,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-maps/map5.jpg": {
+    "width": 1861,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-system/usbsystem1.jpg": {
+    "width": 1861,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-system/usbsystem2.jpg": {
+    "width": 1800,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-system/usbsystem3.jpg": {
+    "width": 1816,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-system/usbsystem4.jpg": {
+    "width": 1860,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-system/usbsystem5.jpg": {
+    "width": 1641,
+    "widths": [
+      640,
+      800,
+      1200
+    ]
+  },
+  "/images/usb-system/usbsystem6.jpg": {
+    "width": 1780,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-system/usbsystem7.jpg": {
+    "width": 888,
+    "widths": [
+      640
+    ]
+  },
+  "/images/usb-system/usbsystem8.jpg": {
+    "width": 1906,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-wireframes/usbwires2.jpg": {
+    "width": 1833,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/usb-wireframes/usbwires3.jpg": {
+    "width": 1452,
+    "widths": [
+      640,
+      800,
+      1200
+    ]
+  },
+  "/images/usb-wireframes/usbwires4.jpg": {
+    "width": 1452,
+    "widths": [
+      640,
+      800,
+      1200
+    ]
+  },
+  "/images/usb-wireframes/usbwires5.jpg": {
+    "width": 1730,
+    "widths": [
+      640,
+      800,
+      1200
+    ]
+  },
+  "/images/utility/utility1.jpg": {
+    "width": 1920,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/utility/utility2.jpg": {
+    "width": 1920,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/utility/utility3.jpg": {
+    "width": 1920,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/utility/utility4.jpg": {
+    "width": 1920,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-1.png": {
+    "width": 2555,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-10.png": {
+    "width": 1979,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-2.png": {
+    "width": 2553,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-3.png": {
+    "width": 2545,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-4.png": {
+    "width": 2554,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-5.png": {
+    "width": 2551,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-6.png": {
+    "width": 2549,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-7.png": {
+    "width": 2551,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-8.png": {
+    "width": 2542,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/version-seven/version-seven-9.png": {
+    "width": 2546,
+    "widths": [
+      640,
+      800,
+      1200,
+      1600
+    ]
+  }
+}

@@ -15,7 +15,7 @@ import { ProjectDetail } from '../../models/project.model';
 import { ConnectSectionComponent } from '../../components/connect-section/connect-section.component';
 import { ClientsSectionComponent } from '../../components/clients-section/clients-section.component';
 import { ParallaxComponent } from '../../components/parallax/parallax.component';
-import { ToWebpPipe } from '../../pipes/to-webp.pipe';
+import { WebpSrcsetPipe } from '../../pipes/webp-srcset.pipe';
 import { fallbackDescription } from './project-description';
 
 interface ProjectNeighbor {
@@ -30,13 +30,16 @@ interface ProjectNeighbor {
     ConnectSectionComponent,
     ClientsSectionComponent,
     ParallaxComponent,
-    ToWebpPipe,
+    WebpSrcsetPipe,
   ],
   templateUrl: './project-detail.component.html',
   styleUrl: './project-detail.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectDetailComponent implements OnInit {
+  /** The media column: most of the page to 1620px, then a centred 40%. */
+  readonly imageSizes = '(max-width: 1620px) 90vw, 40vw';
+
   private route = inject(ActivatedRoute);
   private projectsService = inject(ProjectsService);
   private seo = inject(SeoService);

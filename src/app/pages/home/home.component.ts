@@ -4,16 +4,19 @@ import { RouterLink } from '@angular/router';
 import { ProjectsService } from '../../services/projects.service';
 import { SeoService } from '../../services/seo.service';
 import { HomeCardSection } from '../../models/project.model';
-import { ToWebpPipe } from '../../pipes/to-webp.pipe';
+import { WebpSrcsetPipe } from '../../pipes/webp-srcset.pipe';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, NgTemplateOutlet, ToWebpPipe],
+  imports: [RouterLink, NgTemplateOutlet, WebpSrcsetPipe],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomeComponent implements OnInit {
+  /** The card grid's slot: one column to 768px, two to 1920px, then three. */
+  readonly cardSizes = '(max-width: 768px) 90vw, (max-width: 1920px) 44vw, 28vw';
+
   private projectsService = inject(ProjectsService);
   private seo = inject(SeoService);
 
