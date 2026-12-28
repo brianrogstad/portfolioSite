@@ -101,6 +101,13 @@ button:focus-visible {
   border-radius: $radius-hair;
 }
 
+// The page accent is under 3:1 against the dark surfaces in the light theme.
+.site-footer a:focus-visible,
+.section-dark a:focus-visible,
+.project-nav a:focus-visible {
+  outline-color: $accent-dark;
+}
+
 // Content links — clearly underlined so they read as links, not just colored text
 .text-container,
 .project-description,
@@ -133,6 +140,11 @@ button:focus-visible {
 
 video {
   width: 100%;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
 strong {
@@ -174,6 +186,9 @@ strong {
 
 // Skip link — visible only on focus (keyboard nav)
 .skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   position: absolute;
   top: -100%;
   left: 16px;
