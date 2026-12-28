@@ -50,6 +50,8 @@
 
 .disclaimer a,
 .site-footer__links a {
+  @include hit-area;
+
   align-items: center;
   color: inherit;
   display: inline-flex;

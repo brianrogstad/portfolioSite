@@ -370,6 +370,8 @@
 // Placed here so bare `a` selectors in earlier blocks (.social-nav, .clients,
 // .project-description) don't sit below a higher-specificity `a:hover`.
 .hero-intro__meta a {
+  @include hit-area;
+
   color: var(--text-muted);
   text-decoration: none;
   transition: color $duration-base $ease-standard;

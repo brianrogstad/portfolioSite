@@ -8,6 +8,23 @@
 }
 
 // Breakpoint Mixin
+// A 44x44 pointer target around a smaller link, without moving anything.
+@mixin hit-area {
+  position: relative;
+
+  &::after {
+    content: '';
+    height: 100%;
+    left: 50%;
+    min-height: 44px;
+    min-width: 44px;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+  }
+}
+
 @mixin breakpoint($point) {
   $breakpoint-phone: '(max-width: 480px)';
   $breakpoint-tablet: '(max-width: 768px)';
