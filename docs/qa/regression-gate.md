@@ -31,10 +31,11 @@ a copied artifact when another build may rewrite `dist/` during the run.
 
 ## What CI enforces today
 
-`.github/workflows/ci.yml` runs lint, Stylelint, unit tests and the build on
-every push and pull request to `master`. It does **not** run the E2E or a11y
-suites yet, so CI alone is not the full gate: run `npm run qa` locally before
-merging. Making CI block on E2E + a11y belongs to the org-wide
+`.github/workflows/ci.yml` runs lint, Stylelint, unit tests, the build and the
+evaluator journey on chromium on every push and pull request to `master`, and
+deploy publishes only a commit whose CI run passed. It does **not** run the rest
+of the E2E or a11y suites, so CI alone is not the full gate: run `npm run qa`
+locally before merging. Making CI block on the rest belongs to the org-wide
 test-authoring-discipline spec.
 
 ## After deploy: `npm run e2e:smoke:live`
