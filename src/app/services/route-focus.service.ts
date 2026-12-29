@@ -1,4 +1,11 @@
-import { DestroyRef, DOCUMENT, Injectable, PLATFORM_ID, inject } from '@angular/core';
+import {
+  ApplicationRef,
+  DestroyRef,
+  DOCUMENT,
+  Injectable,
+  PLATFORM_ID,
+  inject,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
@@ -12,6 +19,10 @@ import { filter } from 'rxjs/operators';
  * screen-reader users got no cue that anything happened and had to rediscover
  * the page from the persistent navigation (WCAG 2.4.3).
  *
+ * The move waits for the view to settle: `NavigationEnd` fires while the old
+ * page, or a project's loading heading, is still on screen, and focus put on
+ * either is dropped to `<body>` when it is replaced.
+ *
  * Focus lands on the destination's `<h1>` where there is one, so the heading
  * text announces the view; otherwise on the main landmark. Neither is added to
  * the tab order: they take `tabindex="-1"`, which makes them programmatically
@@ -22,11 +33,14 @@ export class RouteFocusService {
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly appRef = inject(ApplicationRef);
   private readonly platformId = inject<object>(PLATFORM_ID);
 
   private started = false;
   /** The first NavigationEnd is the initial page load; focus belongs at the top of the document. */
   private isInitialNavigation = true;
+  /** Only the newest navigation may move focus. */
+  private navigation = 0;
 
   start(): void {
     if (this.started || !isPlatformBrowser(this.platformId)) return;
@@ -42,8 +56,18 @@ export class RouteFocusService {
           this.isInitialNavigation = false;
           return;
         }
-        this.focusDestination();
+        void this.focusWhenSettled(++this.navigation);
       });
+  }
+
+  private async focusWhenSettled(navigation: number): Promise<void> {
+    const before = this.document.activeElement;
+    await this.appRef.whenStable();
+    if (navigation !== this.navigation) return;
+    // A visitor who moved on by themselves during a slow load keeps their place.
+    const now = this.document.activeElement;
+    if (now && now !== before && now !== this.document.body) return;
+    this.focusDestination();
   }
 
   private focusDestination(): void {

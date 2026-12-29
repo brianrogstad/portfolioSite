@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/core';
+import { ApplicationRef, DOCUMENT, PendingTasks } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { Subject } from 'rxjs';
@@ -42,77 +42,112 @@ describe('RouteFocusService', () => {
   });
 
   /** The first NavigationEnd is the initial load and is deliberately ignored. */
-  function navigate(url: string) {
+  async function navigate(url: string) {
     events$.next(new NavigationEnd(1, url, url));
+    await TestBed.inject(ApplicationRef).whenStable();
+    await Promise.resolve();
   }
 
-  it('leaves focus alone on the initial navigation', () => {
+  it('leaves focus alone on the initial navigation', async () => {
     buildPage(true);
     TestBed.inject(RouteFocusService).start();
     navLink.focus();
 
-    navigate('/');
+    await navigate('/');
 
     expect(document.activeElement).toBe(navLink);
   });
 
-  it('moves focus off the nav link and onto the new view heading', () => {
+  it('moves focus off the nav link and onto the new view heading', async () => {
     buildPage(true);
     const service = TestBed.inject(RouteFocusService);
     service.start();
-    navigate('/');
+    await navigate('/');
 
     navLink.focus();
     expect(document.activeElement).toBe(navLink);
 
-    navigate('/about');
+    await navigate('/about');
 
     const heading = main.querySelector('h1') as HTMLElement;
     expect(document.activeElement).toBe(heading);
     expect(document.activeElement).not.toBe(navLink);
   });
 
-  it('exposes the view context through the focused heading', () => {
+  it('exposes the view context through the focused heading', async () => {
     buildPage(true);
     const service = TestBed.inject(RouteFocusService);
     service.start();
-    navigate('/');
+    await navigate('/');
 
-    navigate('/about');
+    await navigate('/about');
 
     expect((document.activeElement as HTMLElement).textContent).toBe('About Me');
   });
 
-  it('makes the target focusable without putting it in the tab order', () => {
+  it('makes the target focusable without putting it in the tab order', async () => {
     buildPage(true);
     const service = TestBed.inject(RouteFocusService);
     service.start();
-    navigate('/');
+    await navigate('/');
 
-    navigate('/about');
+    await navigate('/about');
 
     expect((document.activeElement as HTMLElement).getAttribute('tabindex')).toBe('-1');
   });
 
-  it('falls back to the main landmark when the view has no h1', () => {
+  it('falls back to the main landmark when the view has no h1', async () => {
     buildPage(false);
     const service = TestBed.inject(RouteFocusService);
     service.start();
-    navigate('/');
+    await navigate('/');
 
-    navigate('/about');
+    await navigate('/about');
 
     expect(document.activeElement).toBe(main);
   });
 
-  it('ignores navigations that have not completed', () => {
+  it('ignores navigations that have not completed', async () => {
     buildPage(true);
     const service = TestBed.inject(RouteFocusService);
     service.start();
-    navigate('/');
+    await navigate('/');
     navLink.focus();
 
     events$.next(new NavigationStart(2, '/about'));
+
+    expect(document.activeElement).toBe(navLink);
+  });
+
+  /** A project page still shows its old heading when the navigation ends. */
+  it('focuses the heading that replaces the old one once the view has loaded', async () => {
+    buildPage(true);
+    TestBed.inject(RouteFocusService).start();
+    await navigate('/projects/version-seven');
+
+    const loaded = TestBed.inject(PendingTasks).add();
+    events$.next(new NavigationEnd(2, '/projects/ana-journal', '/projects/ana-journal'));
+    const heading = document.createElement('h1');
+    heading.textContent = "Ana's Journal";
+    main.replaceChildren(heading);
+    loaded();
+    await TestBed.inject(ApplicationRef).whenStable();
+    await Promise.resolve();
+
+    expect(document.activeElement).toBe(heading);
+  });
+
+  it('leaves focus where the visitor moved it while the view was loading', async () => {
+    buildPage(true);
+    TestBed.inject(RouteFocusService).start();
+    await navigate('/');
+
+    const loaded = TestBed.inject(PendingTasks).add();
+    events$.next(new NavigationEnd(2, '/about', '/about'));
+    navLink.focus();
+    loaded();
+    await TestBed.inject(ApplicationRef).whenStable();
+    await Promise.resolve();
 
     expect(document.activeElement).toBe(navLink);
   });

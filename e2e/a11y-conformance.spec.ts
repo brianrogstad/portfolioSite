@@ -96,8 +96,18 @@ test('a project reached from the home page is announced once loaded', async ({ p
   await page.goto('/');
   await page.getByRole('link', { name: 'View Screenshots: Version Seven' }).click();
   await expect(page.locator('[data-testid="load-status"]')).toHaveText('Version Seven loaded');
-  // Focus sits on the main landmark, which outlives the loading state.
-  await expect(page.locator('#main-content')).toBeFocused();
+  await expect(page.locator('h1')).toBeFocused();
+});
+
+// The first visit to a neighbour loads its data after the route has changed.
+test('Next and Previous leave focus on the new project heading', async ({ page }) => {
+  await page.goto('/projects/version-seven');
+  for (const direction of ['next', 'prev']) {
+    const link = page.locator(`.project-pager__link--${direction}`);
+    const title = await link.locator('.project-pager__title').textContent();
+    await link.click();
+    await expect(page.getByRole('heading', { level: 1, name: title!.trim() })).toBeFocused();
+  }
 });
 
 // Links inside a sentence are left at the line's height, as WCAG's own target
