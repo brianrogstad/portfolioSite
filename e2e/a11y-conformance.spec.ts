@@ -29,6 +29,7 @@ test('a project reached from the home page is announced once loaded', async ({ p
 // size criteria allow; every standalone target takes a 44px pointer.
 for (const [route, selector] of [
   ['/', '.hero-intro__meta a'],
+  ['/', '.project-card__links a'],
   ['/about', '.about-container .description > a'],
   ['/about', '.site-footer__links a'],
   ['/projects/usb', '.breadcrumbs a'],

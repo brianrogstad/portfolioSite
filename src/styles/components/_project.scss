@@ -293,6 +293,7 @@
 
     a {
       @include font-size(13);
+      @include hit-area;
 
       // WCAG 2.2 SC 2.5.8 Target Size (Minimum): these CTAs measured 114x21
       // at 375px. Height comes from the box, not the font size, so the label
