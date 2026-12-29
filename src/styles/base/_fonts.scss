@@ -8,21 +8,12 @@ $montserrat-latin: string.unquote(
 );
 
 // Local Montserrat (legacy — kept for nav/section labels)
+// Only the Light face is declared: nothing renders 100 or 700, and each declared
+// face is preloaded. Text asking for 400 is drawn with Light.
 // The WOFF2 files are Latin subsets (same range Google Fonts serves as
 // "latin"), about 15KB each instead of about 95KB for the full glyph set. They
 // are fetched at highest priority, so their weight lands on first paint.
 // Characters outside the range fall through to the next family in the stack.
-@font-face {
-  font-family: Montserrat;
-  font-style: normal;
-  font-weight: 100;
-  font-display: swap;
-  unicode-range: $montserrat-latin;
-  src:
-    url('/fonts/Montserrat-Thin.woff2') format('woff2'),
-    url('/fonts/Montserrat-Thin.ttf') format('truetype');
-}
-
 @font-face {
   font-family: Montserrat;
   font-style: normal;
@@ -32,17 +23,6 @@ $montserrat-latin: string.unquote(
   src:
     url('/fonts/Montserrat-Light.woff2') format('woff2'),
     url('/fonts/Montserrat-Light.ttf') format('truetype');
-}
-
-@font-face {
-  font-family: Montserrat;
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  unicode-range: $montserrat-latin;
-  src:
-    url('/fonts/Montserrat-Bold.woff2') format('woff2'),
-    url('/fonts/Montserrat-Bold.ttf') format('truetype');
 }
 
 // New type system — editorial contrast
