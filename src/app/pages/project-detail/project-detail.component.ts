@@ -16,6 +16,7 @@ import { ConnectSectionComponent } from '../../components/connect-section/connec
 import { ClientsSectionComponent } from '../../components/clients-section/clients-section.component';
 import { ParallaxComponent } from '../../components/parallax/parallax.component';
 import { WebpSrcsetPipe } from '../../pipes/webp-srcset.pipe';
+import { NoscriptPicturePipe } from '../../pipes/noscript-picture.pipe';
 import { fallbackDescription } from './project-description';
 
 interface ProjectNeighbor {
@@ -31,6 +32,7 @@ interface ProjectNeighbor {
     ClientsSectionComponent,
     ParallaxComponent,
     WebpSrcsetPipe,
+    NoscriptPicturePipe,
   ],
   templateUrl: './project-detail.component.html',
   styleUrl: './project-detail.component.scss',

@@ -20,7 +20,7 @@
   </div>
 </section>
 
-<!-- Card images are left out of the prerendered HTML: native lazy loading
+<!-- Card images are left out of the prerendered DOM (a noscript copy aside): native lazy loading
      still pulled about 190KB of card images during first paint. They mount
      once the page is idle, inside a box that already has their aspect ratio,
      so nothing shifts. The one priority card is the exception: on a phone it
@@ -58,7 +58,19 @@
       <div
         class="card-image-placeholder"
         [style.aspect-ratio]="(image.width || 538) + ' / ' + (image.height || 368)"
-      ></div>
+      >
+        <!-- The picture for anyone without JavaScript, crawlers included. -->
+        <noscript
+          [innerHTML]="
+            {
+              src: image.src,
+              alt: image.alt,
+              width: image.width || 538,
+              height: image.height || 368,
+            } | noscriptPicture: cardSizes
+          "
+        ></noscript>
+      </div>
     }
   }
 </ng-template>

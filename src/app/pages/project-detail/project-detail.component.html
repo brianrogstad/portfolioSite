@@ -103,7 +103,19 @@
                   <div
                     class="subsection-placeholder"
                     [style.aspect-ratio]="(item.width || 1000) + ' / ' + (item.height || 495)"
-                  ></div>
+                  >
+                    <noscript
+                      [innerHTML]="
+                        {
+                          src: item.src,
+                          alt: item.alt,
+                          width: item.width || 1000,
+                          height: item.height || 495,
+                          className: 'subsection-display',
+                        } | noscriptPicture: imageSizes
+                      "
+                    ></noscript>
+                  </div>
                 }
               }
             }
@@ -172,7 +184,19 @@
                 <div
                   class="subsection-placeholder"
                   [style.aspect-ratio]="(image.width || 1000) + ' / ' + (image.height || 495)"
-                ></div>
+                >
+                  <noscript
+                    [innerHTML]="
+                      {
+                        src: image.src,
+                        alt: image.alt,
+                        width: image.width || 1000,
+                        height: image.height || 495,
+                        className: 'subsection-display',
+                      } | noscriptPicture: imageSizes
+                    "
+                  ></noscript>
+                </div>
               }
             }
           </div>

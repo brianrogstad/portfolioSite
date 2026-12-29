@@ -5,10 +5,11 @@ import { ProjectsService } from '../../services/projects.service';
 import { SeoService } from '../../services/seo.service';
 import { HomeCardSection } from '../../models/project.model';
 import { WebpSrcsetPipe } from '../../pipes/webp-srcset.pipe';
+import { NoscriptPicturePipe } from '../../pipes/noscript-picture.pipe';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, NgTemplateOutlet, WebpSrcsetPipe],
+  imports: [RouterLink, NgTemplateOutlet, WebpSrcsetPipe, NoscriptPicturePipe],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
