@@ -38,6 +38,36 @@ test('the not-found heading and line clear the fixed header', async ({ page }) =
   }
 });
 
+test('a wrong project address shows its title where the not-found page does', async ({ page }) => {
+  for (const width of [320, 375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/nope');
+    await expect(page.locator('h1')).toHaveText('Page Not Found');
+    const reference = (await page.locator('h1').boundingBox())!;
+
+    await page.goto('/projects/nope');
+    const title = page.locator('h1');
+    await expect(title).toHaveText('Project Not Found');
+    const line = page.getByText("The project you're looking for doesn't exist.");
+    for (const text of [title, line]) {
+      const onTop = await text.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return el.contains(
+          document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2),
+        );
+      });
+      expect(onTop, `${await text.textContent()} at ${width}px`).toBe(true);
+      await expect(text).toHaveCSS('text-align', 'center');
+    }
+    const box = (await title.boundingBox())!;
+    expect([box.x, box.y, box.width], `title at ${width}px`).toEqual([
+      reference.x,
+      reference.y,
+      reference.width,
+    ]);
+  }
+});
+
 test('a project reached from the home page is announced once loaded', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'View Screenshots: Version Seven' }).click();
