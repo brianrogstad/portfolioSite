@@ -17,6 +17,27 @@ test('the not-found page skips no heading level', async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
+test('the not-found heading and line clear the fixed header', async ({ page }) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [375, 812],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/nope');
+    for (const text of [page.locator('h1'), page.locator('.lost__line')]) {
+      await expect(text).toBeVisible();
+      // Visible to Playwright is not the same as readable: ask what is on top.
+      const onTop = await text.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return el.contains(
+          document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2),
+        );
+      });
+      expect(onTop, `${await text.textContent()} at ${width}px`).toBe(true);
+    }
+  }
+});
+
 test('a project reached from the home page is announced once loaded', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'View Screenshots: Version Seven' }).click();
