@@ -74,4 +74,10 @@ $helvetica: $system; // legacy alias
   --font-editorial: #{meta.inspect($editorial)};
   --font-montserrat: #{meta.inspect($montserrat)};
   --font-primary: #{meta.inspect($primary-font)};
+
+  // Critical-CSS inlining keeps an @font-face only when an inlined rule names
+  // its family in font-family, and it can't see through var(). Every element
+  // with text sets its own family or inherits body's, so nothing changes on
+  // screen.
+  font-family: $montserrat;
 }

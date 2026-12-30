@@ -24,3 +24,12 @@ test('component and layout styles read no SCSS variable', () => {
     );
   expect(hits).toEqual([]);
 });
+
+// Critical-CSS inlining drops an @font-face whose family it only meets inside a
+// var(), and the label font then arrives after the full stylesheet.
+test('the inlined styles still declare the label font', async ({ request }) => {
+  for (const url of ['/', '/about/', '/projects/usb/']) {
+    const html = await (await request.get(url)).text();
+    expect(html, url).toMatch(/@font-face\{font-family:Montserrat;/);
+  }
+});
