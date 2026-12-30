@@ -9,7 +9,7 @@
   left: 0;
   margin: 0;
   opacity: 1;
-  padding: 14px 5%;
+  padding: var(--space-14-fixed) 5%;
   position: fixed;
   top: 0;
   transition:
@@ -24,7 +24,7 @@
 
 .id-container {
   display: block;
-  margin-left: 12px;
+  margin-left: var(--space-12-fixed);
 
   .tagline {
     font-size: var(--type-11);

@@ -118,7 +118,7 @@ button:focus-visible {
 }
 
 .link-icon {
-  padding-left: 6px;
+  padding-left: var(--space-6-fixed);
   vertical-align: middle;
   font-size: var(--type-12);
 
@@ -177,7 +177,7 @@ strong {
   top: -100%;
   left: 16px;
   z-index: var(--layer-skip-link);
-  padding: 8px 16px;
+  padding: var(--space-8-fixed) var(--space-16-fixed);
   background: var(--surface-inverse);
   color: var(--text-on-dark-bright);
   font-family: var(--font-grotesk);

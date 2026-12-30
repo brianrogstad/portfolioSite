@@ -1,0 +1,47 @@
+// Every margin, padding and gap the site writes, named for what it measures at
+// the browser's default (the root is 62.5%, so 1rem is 10px). These are the
+// spaces already in use, not a scale. The -fixed ones are px and ignore the
+// reader's font setting. Percentages and calc() stay where they are written.
+// (--space-xs..xl in _tokens.scss are the older 4px-named set.)
+:root {
+  --space-3-fixed: 3px;
+  --space-4-fixed: 4px;
+  --space-6-fixed: 6px;
+  --space-8-fixed: 8px;
+  --space-10-fixed: 10px;
+  --space-12-fixed: 12px;
+  --space-14-fixed: 14px;
+  --space-15-fixed: 15px;
+  --space-16-fixed: 16px;
+  --space-20-fixed: 20px;
+  --space-24-fixed: 24px;
+  --space-28-fixed: 28px;
+  --space-30-fixed: 30px;
+  --space-32-fixed: 32px;
+  --space-36-fixed: 36px;
+  --space-40-fixed: 40px;
+  --space-48-fixed: 48px;
+  --space-50-fixed: 50px;
+  --space-55-fixed: 55px;
+  --space-56-fixed: 56px;
+  --space-60-fixed: 60px;
+  --space-64-fixed: 64px;
+  --space-70-fixed: 70px;
+  --space-80-fixed: 80px;
+  --space-96-fixed: 96px;
+  --space-100-fixed: 100px;
+  --space-120-fixed: 120px;
+  --space-150-fixed: 150px;
+  --space-160-fixed: 160px;
+  --space-170-fixed: 170px;
+  --space-200-fixed: 200px;
+  --space-2-5: 0.25rem;
+  --space-5: 0.5rem;
+  --space-10: 1rem;
+  --space-12-5: 1.25rem;
+  --space-15: 1.5rem;
+  --space-20: 2rem;
+  --space-30: 3rem;
+  --space-60: 6rem;
+  --space-100: 10rem;
+}

@@ -2,15 +2,15 @@
 
 :host {
   .main-column {
-    margin-bottom: 3rem;
+    margin-bottom: var(--space-30);
 
     header {
-      margin-bottom: 2rem;
+      margin-bottom: var(--space-20);
 
       h1,
       h2 {
         width: 40%;
-        margin: 24px auto 48px;
+        margin: var(--space-24-fixed) auto var(--space-48-fixed);
 
         @media (width <= 768px) {
           width: 90%;
@@ -21,7 +21,7 @@
 
   .breadcrumbs {
     width: 40%;
-    margin: 150px auto 0;
+    margin: var(--space-150-fixed) auto 0;
     font-size: var(--type-8-75);
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -37,7 +37,7 @@
       padding: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: var(--space-5);
     }
 
     a {
@@ -57,10 +57,10 @@
 
   .project-pager {
     width: 40%;
-    margin: 6rem auto 0;
+    margin: var(--space-60) auto 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+    gap: var(--space-15);
 
     @media (width <= 768px) {
       width: 90%;
@@ -70,8 +70,8 @@
   .project-pager__link {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
-    padding: 1rem 1.25rem;
+    gap: var(--space-2-5);
+    padding: var(--space-10) var(--space-12-5);
     border: 1px solid var(--cloud);
     border-radius: var(--radius-media);
     color: var(--ink);
@@ -100,23 +100,23 @@
   }
 
   .project-loading {
-    margin: 150px auto;
+    margin: var(--space-150-fixed) auto;
     text-align: center;
   }
 
   .text-container {
     line-height: 1.7;
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-20);
 
     p {
-      margin-bottom: 1.5rem;
+      margin-bottom: var(--space-15);
     }
   }
 
   .media-group-label {
     width: 40%;
-    margin: 10rem auto 1.5rem;
-    padding-bottom: 0.5rem;
+    margin: var(--space-100) auto var(--space-15);
+    padding-bottom: var(--space-5);
     border-bottom: 1px solid var(--border);
 
     span {
@@ -132,11 +132,11 @@
   }
 
   .image-section {
-    margin-bottom: 2rem;
+    margin-bottom: var(--space-20);
   }
 
   .image-container {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-15);
 
     img.subsection-display {
       width: 100%;
@@ -154,14 +154,14 @@
 // its data just didn't arrive, so the visitor gets a retry rather than a
 // dead end.
 .project-error {
-  padding: 150px 5% 100px;
+  padding: var(--space-150-fixed) 5% var(--space-100-fixed);
 }
 
 .project-error__actions {
   align-items: center;
   display: flex;
-  gap: 20px;
-  margin-top: 24px;
+  gap: var(--space-20-fixed);
+  margin-top: var(--space-24-fixed);
 }
 
 .project-error__retry {
@@ -173,7 +173,7 @@
   font-family: inherit;
   font-size: var(--type-15);
   min-height: 24px;
-  padding: 10px 20px;
+  padding: var(--space-10-fixed) var(--space-20-fixed);
 }
 
 .project-error__retry:hover,

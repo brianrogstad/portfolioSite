@@ -13,7 +13,7 @@
   justify-content: flex-start;
   letter-spacing: 0.02em;
   margin: 0 auto;
-  padding: 28px 5%;
+  padding: var(--space-28-fixed) 5%;
 
   @include breakpoint(laptop) {
     justify-content: center;
@@ -37,13 +37,13 @@
   display: flex;
   flex: 0 0 auto;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: var(--space-4-fixed) var(--space-20-fixed);
   justify-content: flex-end;
 
   @include breakpoint(laptop) {
     flex: 1 1 100%;
     justify-content: center;
-    margin-top: 12px;
+    margin-top: var(--space-12-fixed);
   }
 }
 

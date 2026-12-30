@@ -12,7 +12,7 @@
 .main-column {
   background: var(--surface-page);
   min-height: 100vh;
-  padding: 0 0 100px;
+  padding: 0 0 var(--space-100-fixed);
   position: relative;
 }
 
@@ -20,10 +20,10 @@
 // =============================================================
 
 .hero-intro {
-  padding: 170px 5% 80px;
+  padding: var(--space-170-fixed) 5% var(--space-80-fixed);
 
   @include breakpoint(tablet) {
-    padding: 120px 5% 48px;
+    padding: var(--space-120-fixed) 5% var(--space-48-fixed);
   }
 }
 
@@ -34,7 +34,7 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 24px;
+  margin-bottom: var(--space-24-fixed);
   display: block;
 }
 
@@ -45,7 +45,7 @@
   font-style: italic;
   color: var(--text-heading);
   line-height: 1.08;
-  margin: 0 0 24px;
+  margin: 0 0 var(--space-24-fixed);
   letter-spacing: -0.02em;
 
   @include breakpoint(laptop) {
@@ -76,7 +76,7 @@
   font-family: var(--font-montserrat);
   font-weight: 400;
   color: var(--text-muted);
-  margin-top: 32px;
+  margin-top: var(--space-32-fixed);
   letter-spacing: 0.02em;
 
   // NOTE: the nested `a { &:hover {} }` block that used to live here
@@ -84,7 +84,7 @@
   // no-descending-specificity. See `.hero-intro__meta a` near EOF.
 
   span {
-    margin: 0 8px;
+    margin: 0 var(--space-8-fixed);
     opacity: 0.4;
   }
 }
@@ -96,7 +96,7 @@
 // descendants — satisfies no-descending-specificity.
 
 .project-description {
-  margin: 0 0 60px;
+  margin: 0 0 var(--space-60-fixed);
   max-width: none;
   width: 100%;
 
@@ -104,7 +104,7 @@
     font-size: var(--type-16);
     color: var(--text-secondary);
     line-height: 1.75;
-    margin-bottom: 16px;
+    margin-bottom: var(--space-16-fixed);
   }
 
   a {
@@ -132,7 +132,7 @@
 }
 
 .text-container {
-  margin: 0 auto 80px;
+  margin: 0 auto var(--space-80-fixed);
   width: 40%;
 
   @include breakpoint(desktop) {
@@ -146,7 +146,7 @@
 
 .subsection-display {
   display: block;
-  margin: 0 auto 20px;
+  margin: 0 auto var(--space-20-fixed);
 }
 
 .brands-container {
@@ -154,7 +154,7 @@
 }
 
 .subsection-container {
-  padding: 80px 0 100px;
+  padding: var(--space-80-fixed) 0 var(--space-100-fixed);
   width: 100%;
 
   // Connect section needs a dark background for the sprite icons
@@ -164,7 +164,7 @@
 }
 
 .profile-container {
-  margin: 0 auto 80px;
+  margin: 0 auto var(--space-80-fixed);
   width: 40%;
 
   @include breakpoint(desktop) {
@@ -182,7 +182,7 @@
 // =============================================================
 
 .social-nav {
-  margin: 70px auto;
+  margin: var(--space-70-fixed) auto;
   width: 50%;
 
   @include breakpoint(desktop) {
@@ -214,7 +214,7 @@
     color: var(--accent);
     display: block;
     margin: 0 auto;
-    padding: 0 0 55px;
+    padding: 0 0 var(--space-55-fixed);
     position: relative; // anchor for .sr-only child
     width: 100%;
   }
@@ -225,7 +225,7 @@
 // exposing the .sr-only children — see layout/_global.scss forced-colors rule.
 @media (forced-colors: active) {
   .social-nav a {
-    padding: 10px;
+    padding: var(--space-10-fixed);
     text-align: center;
   }
 }
@@ -285,14 +285,14 @@
   );
   background-attachment: fixed;
   background-size: cover;
-  padding: 200px 0;
+  padding: var(--space-200-fixed) 0;
 }
 
 // Clients and Companies
 // =============================================================
 
 .clients {
-  margin: 40px auto;
+  margin: var(--space-40-fixed) auto;
   width: 50%;
 
   @include breakpoint(desktop) {
@@ -318,7 +318,7 @@
   a,
   span {
     display: block;
-    padding: 20px 2%;
+    padding: var(--space-20-fixed) 2%;
     text-align: center;
     width: 100%;
 
@@ -388,7 +388,7 @@
 
 .section-dark {
   background: var(--surface-inverse);
-  padding: 16px 5% 80px;
+  padding: var(--space-16-fixed) 5% var(--space-80-fixed);
   position: relative;
 
   h2 {

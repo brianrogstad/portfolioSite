@@ -43,7 +43,7 @@
     font-weight: 400;
     letter-spacing: 0.02em;
     margin: 0;
-    padding: 10px 20px;
+    padding: var(--space-10-fixed) var(--space-20-fixed);
     text-decoration: none;
     transition: color var(--duration-base) var(--ease-standard);
 
@@ -116,14 +116,14 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-panel);
     box-shadow: var(--elevation-dropdown);
-    padding: 8px 0;
+    padding: var(--space-8-fixed) 0;
 
     a {
       font-size: var(--type-13);
       color: var(--text-secondary);
       font-family: var(--font-grotesk);
       font-weight: 400;
-      padding: 8px 20px;
+      padding: var(--space-8-fixed) var(--space-20-fixed);
       min-height: 44px; // WCAG 2.5.8 — minimum touch target
       display: flex;
       align-items: center;

@@ -4,7 +4,7 @@
   .main-column header h1,
   .main-column header h2 {
     width: 40%;
-    margin: 150px auto 48px;
+    margin: var(--space-150-fixed) auto var(--space-48-fixed);
 
     @media (width <= 768px) {
       width: 90%;
@@ -27,7 +27,7 @@
   .about-container .description h2 {
     font-size: var(--type-26);
     line-height: 1.25;
-    margin: 0 0 16px;
+    margin: 0 0 var(--space-16-fixed);
   }
 
   .about-container .description > a {

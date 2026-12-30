@@ -53,10 +53,10 @@ h2 {
 }
 
 .section-heading {
-  margin: 96px 5% 48px;
+  margin: var(--space-96-fixed) 5% var(--space-48-fixed);
 
   @include breakpoint(tablet) {
-    margin: 56px 5% 32px;
+    margin: var(--space-56-fixed) 5% var(--space-32-fixed);
   }
 }
 
@@ -71,7 +71,7 @@ h3,
   font-style: italic;
   letter-spacing: -0.01em;
   line-height: 1.25;
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-16-fixed);
   padding: 0;
 }
 

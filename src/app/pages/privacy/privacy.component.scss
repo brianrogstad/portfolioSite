@@ -1,7 +1,7 @@
 :host {
   .main-column header h1 {
     width: 40%;
-    margin: 150px auto 48px;
+    margin: var(--space-150-fixed) auto var(--space-48-fixed);
 
     @media (width <= 768px) {
       width: 90%;
@@ -11,19 +11,19 @@
   .privacy h2 {
     font-size: var(--type-22);
     line-height: 1.25;
-    margin: 40px 0 12px;
+    margin: var(--space-40-fixed) 0 var(--space-12-fixed);
   }
 
   .privacy p,
   .privacy li {
     font-size: var(--type-16);
     line-height: 1.75;
-    margin-bottom: 14px;
+    margin-bottom: var(--space-14-fixed);
   }
 
   .privacy ul {
-    margin: 0 0 14px;
-    padding-left: 20px;
+    margin: 0 0 var(--space-14-fixed);
+    padding-left: var(--space-20-fixed);
   }
 
   .privacy__updated {

@@ -36,8 +36,8 @@
     font-family: var(--font-grotesk);
     font-weight: 500;
     letter-spacing: 0.14em;
-    padding: 10px 0 10px 20px;
-    margin: 30px 0 0;
+    padding: var(--space-10-fixed) 0 var(--space-10-fixed) var(--space-20-fixed);
+    margin: var(--space-30-fixed) 0 0;
     text-transform: uppercase;
   }
 
@@ -51,7 +51,7 @@
     font-family: var(--font-grotesk);
     font-weight: 300;
     margin: 0;
-    padding: 12px 10px 12px 40px;
+    padding: var(--space-12-fixed) var(--space-10-fixed) var(--space-12-fixed) var(--space-40-fixed);
     text-align: left;
     text-decoration: none;
     transition:
