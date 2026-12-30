@@ -104,7 +104,8 @@ button:focus-visible {
 // The page accent is under 3:1 against the dark surfaces in the light theme.
 .site-footer a:focus-visible,
 .section-dark a:focus-visible,
-.project-nav a:focus-visible {
+.project-nav a:focus-visible,
+.social-nav a:focus-visible {
   outline-color: var(--accent-on-dark);
 }
 

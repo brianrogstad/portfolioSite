@@ -45,6 +45,19 @@ test('the focus ring on the dark footer has 3:1 contrast', async ({ page }) => {
   expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(3);
 });
 
+test('the focus ring on the dark Connect links has 3:1 contrast', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/about');
+  const section = page.getByRole('complementary', { name: 'Connect' });
+  await section.scrollIntoViewIfNeeded();
+  const link = section.getByRole('link').first();
+  await keyboardFocus(link);
+  const ring = await link.evaluate((el) => getComputedStyle(el).outlineColor);
+  const surface = await section.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const [hi, lo] = [luminance(ring), luminance(surface)].sort((a, b) => b - a);
+  expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(3);
+});
+
 test('a focused video shows a focus ring', async ({ page }) => {
   await page.goto('/projects/usb-wireframes');
   const video = page.locator('video');
