@@ -68,6 +68,30 @@ test('a wrong project address shows its title where the not-found page does', as
   }
 });
 
+test('Return Home sits in the middle on one line on both not-found pages', async ({ page }) => {
+  for (const path of ['/nope', '/projects/nope']) {
+    for (const width of [1440, 768, 375, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      // Measure the words, not the link's box: a wide box can be centred around left-set words.
+      const words = await page.getByRole('link', { name: 'Return Home' }).evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const lines = [...range.getClientRects()];
+        const box = range.getBoundingClientRect();
+        return {
+          lines: new Set(lines.map((line) => Math.round(line.top))).size,
+          offCentre: Math.round(
+            Math.abs(box.left + box.width / 2 - document.documentElement.clientWidth / 2),
+          ),
+        };
+      });
+      expect(words.lines, `${path} at ${width}px`).toBe(1);
+      expect(words.offCentre, `${path} at ${width}px`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test('a project reached from the home page is announced once loaded', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'View Screenshots: Version Seven' }).click();

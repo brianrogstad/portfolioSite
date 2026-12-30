@@ -17,18 +17,12 @@
     text-align: center;
   }
 
+  // As wide as its words, so it sits in the middle and never breaks.
   a {
     display: block;
+    width: max-content;
     margin: 0 auto;
     padding: 15px 0;
     text-decoration: none;
-    width: 20%;
-
-    @include breakpoint(max-width 978px) {
-      width: 30%;
-    }
-    @include breakpoint(max-width 768px) {
-      width: 70%;
-    }
   }
 }
