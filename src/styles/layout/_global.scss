@@ -101,6 +101,12 @@ button:focus-visible {
   border-radius: $radius-hair;
 }
 
+// Pressed: the one state hover can't show, and the only feedback on a touch screen.
+a:active,
+button:active {
+  opacity: 0.6;
+}
+
 // Content links — clearly underlined so they read as links, not just colored text
 .text-container,
 .project-description,
