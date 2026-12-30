@@ -1,0 +1,23 @@
+// Every text size the site uses, named for what it measures at the browser's
+// default (the root is 62.5%, so 1rem is 10px). These are the sizes already in
+// use, not a scale. The -fixed ones are px and ignore the reader's font setting.
+:root {
+  --type-8-75: 0.875rem;
+  --type-10: 1rem;
+  --type-11: 1.1rem;
+  --type-12: 1.2rem;
+  --type-12-5: 1.25rem;
+  --type-13: 1.3rem;
+  --type-14: 1.4rem;
+  --type-15: 1.5rem;
+  --type-16: 1.6rem;
+  --type-18: 1.8rem;
+  --type-22: 2.2rem;
+  --type-26: 2.6rem;
+  --type-32: 3.2rem;
+  --type-34: 3.4rem;
+  --type-42: 4.2rem;
+  --type-56: 5.6rem;
+  --type-10-fixed: 10px;
+  --type-14-fixed: 14px;
+}

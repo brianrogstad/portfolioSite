@@ -31,8 +31,7 @@
 
   a,
   button {
-    @include font-size(13);
-
+    font-size: var(--type-13);
     background: none;
     border: none;
     color: var(--text-secondary);
@@ -80,7 +79,7 @@
 
     a,
     button {
-      @include font-size(22);
+      font-size: var(--type-22);
     }
   }
 
@@ -120,8 +119,7 @@
     padding: 8px 0;
 
     a {
-      @include font-size(13);
-
+      font-size: var(--type-13);
       color: var(--text-secondary);
       font-family: var(--font-grotesk);
       font-weight: 400;

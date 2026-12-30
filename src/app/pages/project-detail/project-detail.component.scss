@@ -22,7 +22,7 @@
   .breadcrumbs {
     width: 40%;
     margin: 150px auto 0;
-    font-size: 0.875rem;
+    font-size: var(--type-8-75);
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--text-secondary, var(--stone));
@@ -88,7 +88,7 @@
   }
 
   .project-pager__label {
-    font-size: 0.875rem;
+    font-size: var(--type-8-75);
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--stone);
@@ -96,7 +96,7 @@
 
   .project-pager__title {
     font-style: italic;
-    font-size: 1.25rem;
+    font-size: var(--type-12-5);
   }
 
   .project-loading {
@@ -120,7 +120,7 @@
     border-bottom: 1px solid var(--border);
 
     span {
-      font-size: 1.5rem;
+      font-size: var(--type-15);
       font-weight: 600;
       letter-spacing: 0.02em;
       color: var(--text-heading);
@@ -171,7 +171,7 @@
   color: var(--text-on-dark-bright);
   cursor: pointer;
   font-family: inherit;
-  font-size: 1.5rem;
+  font-size: var(--type-15);
   min-height: 24px;
   padding: 10px 20px;
 }

@@ -5,8 +5,7 @@
 // Each page now provides its own <h1>, so this label doesn't need to be
 // in the heading hierarchy. Visually hidden at laptop+ to match prior layout.
 .id-container .site-name {
-  @include font-size(22);
-
+  font-size: var(--type-22);
   color: var(--text-heading);
   font-family: var(--font-montserrat);
   font-weight: 300;
@@ -34,8 +33,7 @@
 // `.hero-intro__name`.
 h1,
 h2 {
-  @include font-size(32);
-
+  font-size: var(--type-32);
   border-bottom: none;
   clear: both;
   color: var(--text-heading);
@@ -50,7 +48,7 @@ h2 {
   text-transform: none;
 
   @include breakpoint(tablet) {
-    @include font-size(26);
+    font-size: var(--type-26);
   }
 }
 
@@ -66,8 +64,7 @@ h2 {
 // same type without claiming a heading level.
 h3,
 .lost__line {
-  @include font-size(26);
-
+  font-size: var(--type-26);
   color: var(--text-heading);
   font-family: var(--font-editorial);
   font-weight: 400;
@@ -79,8 +76,7 @@ h3,
 }
 
 h4 {
-  @include font-size(14);
-
+  font-size: var(--type-14);
   color: var(--text-body);
   font-family: var(--font-grotesk);
   font-weight: 600;
@@ -90,8 +86,7 @@ h4 {
 }
 
 h5 {
-  @include font-size(11);
-
+  font-size: var(--type-11);
   color: var(--text-muted);
   font-family: var(--font-grotesk);
   font-weight: 500;
@@ -103,8 +98,7 @@ h5 {
 }
 
 h6 {
-  @include font-size(11);
-
+  font-size: var(--type-11);
   color: var(--text-muted);
   font-family: var(--font-grotesk);
   font-weight: 400;

@@ -9,14 +9,14 @@
   }
 
   .privacy h2 {
-    font-size: 2.2rem;
+    font-size: var(--type-22);
     line-height: 1.25;
     margin: 40px 0 12px;
   }
 
   .privacy p,
   .privacy li {
-    font-size: 1.6rem;
+    font-size: var(--type-16);
     line-height: 1.75;
     margin-bottom: 14px;
   }
@@ -28,6 +28,6 @@
 
   .privacy__updated {
     color: var(--text-muted);
-    font-size: 1.3rem;
+    font-size: var(--type-13);
   }
 }

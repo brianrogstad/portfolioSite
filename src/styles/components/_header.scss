@@ -27,8 +27,7 @@
   margin-left: 12px;
 
   .tagline {
-    @include font-size(11);
-
+    font-size: var(--type-11);
     font-family: var(--font-grotesk);
     font-weight: 400;
     color: var(--text-muted);

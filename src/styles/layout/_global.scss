@@ -12,8 +12,7 @@ html {
 }
 
 body {
-  @include font-size(16);
-
+  font-size: var(--type-16);
   background: var(--surface-page);
   color: var(--text-body);
   font-family: var(--font-primary);
@@ -121,7 +120,7 @@ button:focus-visible {
 .link-icon {
   padding-left: 6px;
   vertical-align: middle;
-  @include font-size(12);
+  font-size: var(--type-12);
 
   // The reset sets `svg { display: block }`, which put this arrow on its own
   // line under the label and made vertical-align a no-op. Inline-block keeps
@@ -182,7 +181,7 @@ strong {
   background: var(--surface-inverse);
   color: var(--text-on-dark-bright);
   font-family: var(--font-grotesk);
-  font-size: 14px;
+  font-size: var(--type-14-fixed);
   font-weight: 500;
   text-decoration: none;
   border-radius: var(--radius-skip-link);

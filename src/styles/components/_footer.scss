@@ -2,8 +2,7 @@
 // =============================================================
 
 .site-footer {
-  @include font-size(12);
-
+  font-size: var(--type-12);
   align-items: center;
   background: var(--surface-inverse);
   border-top: 1px solid var(--on-dark-divider);
