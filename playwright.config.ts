@@ -11,6 +11,8 @@ const LIVE_URL = process.env['E2E_BASE_URL'];
 
 export default defineConfig({
   testDir: './e2e',
+  // The screenshot comparison has its own config and runs with `npm run visual`.
+  testIgnore: 'visual/**',
   fullyParallel: true,
   forbidOnly: !!process.env['CI'],
   retries: process.env['CI'] ? 1 : 0,

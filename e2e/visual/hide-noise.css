@@ -1,0 +1,12 @@
+/* Applied only while the picture is taken. None of this moves anything. */
+
+/* The paper grain: it makes every picture many times larger. */
+body::before {
+  display: none !important;
+}
+
+/* Photos and videos become flat grey boxes of the same size and place. */
+img,
+video {
+  filter: brightness(0) invert(0.6) !important;
+}
