@@ -45,6 +45,15 @@ describe('ClientErrorHandler', () => {
     expect(gtag.calls.mostRecent().args[2].description).toBe('Unknown');
   });
 
+  it('calls a name that is not an error type Unknown, since code can put anything there', () => {
+    const handler = build(true);
+    const error = new Error('x');
+    error.name = 'private@example.com';
+    handler.handleError(error);
+
+    expect(gtag.calls.mostRecent().args[2].description).toBe('Unknown');
+  });
+
   it('still logs when gtag is absent (SSR, blocked script)', () => {
     const handler = build(false);
     expect(() => handler.handleError(new Error('no tag'))).not.toThrow();

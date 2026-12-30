@@ -30,5 +30,7 @@ function describe(error: unknown): string {
     error && typeof error === 'object' && 'rejection' in error
       ? (error as { rejection: unknown }).rejection
       : error;
-  return reason instanceof Error ? reason.name : 'Unknown';
+  // `name` is a plain property: only something shaped like a type name is sent.
+  const name = reason instanceof Error ? reason.name : '';
+  return /^[A-Za-z]{0,40}Error$/.test(name) ? name : 'Unknown';
 }
