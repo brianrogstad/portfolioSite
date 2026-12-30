@@ -158,6 +158,11 @@
   background: var(--surface-page);
 }
 
+// The logo's <picture> only picks the file; the layout still sizes the <img>.
+.clients picture {
+  display: contents;
+}
+
 .subsection-container {
   padding: 80px 0 100px;
   width: 100%;

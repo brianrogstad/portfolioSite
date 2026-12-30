@@ -33,12 +33,15 @@
 </aside>
 
 <ng-template #logo let-client>
-  <img
-    [src]="client.src"
-    width="187"
-    height="142"
-    [alt]="client.alt"
-    [attr.loading]="lazy ? 'lazy' : null"
-    [attr.decoding]="lazy ? 'async' : null"
-  />
+  <picture>
+    <source type="image/webp" [srcset]="client.src.replace('.png', '.webp')" />
+    <img
+      [src]="client.src"
+      width="187"
+      height="142"
+      [alt]="client.alt"
+      [attr.loading]="lazy ? 'lazy' : null"
+      [attr.decoding]="lazy ? 'async' : null"
+    />
+  </picture>
 </ng-template>
