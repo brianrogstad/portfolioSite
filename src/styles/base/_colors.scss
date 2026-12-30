@@ -65,6 +65,9 @@ $on-dark-hover-wash: rgba($white, 0.05);
   // Text on a solid --accent / --accent-hover fill (>= 4.5:1 on both)
   --text-on-accent: #{$white};
 
+  // The accent for surfaces that stay dark in both themes
+  --accent-on-dark: #{$accent-dark};
+
   // Chrome
   --header-bg: #{rgba($snow, 0.88)};
   --header-border: #{rgba($cloud, 0.6)};

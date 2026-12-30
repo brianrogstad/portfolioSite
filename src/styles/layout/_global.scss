@@ -105,7 +105,7 @@ button:focus-visible {
 .site-footer a:focus-visible,
 .section-dark a:focus-visible,
 .project-nav a:focus-visible {
-  outline-color: $accent-dark;
+  outline-color: var(--accent-on-dark);
 }
 
 // Content links — clearly underlined so they read as links, not just colored text
