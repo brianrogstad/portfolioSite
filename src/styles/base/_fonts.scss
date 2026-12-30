@@ -1,3 +1,4 @@
+@use 'sass:meta';
 @use 'sass:string';
 
 // Fonts
@@ -66,3 +67,11 @@ $system: -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, 'Helvetica Neue'
 $primary-font: $grotesk;
 $secondary-font: $montserrat; // section labels keep Montserrat
 $helvetica: $system; // legacy alias
+
+// What component styles read. inspect() keeps the quotes around family names.
+:root {
+  --font-grotesk: #{meta.inspect($grotesk)};
+  --font-editorial: #{meta.inspect($editorial)};
+  --font-montserrat: #{meta.inspect($montserrat)};
+  --font-primary: #{meta.inspect($primary-font)};
+}

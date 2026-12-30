@@ -15,7 +15,7 @@
 
 .menu-open .main-nav {
   right: 25%;
-  transition: right $duration-slide $ease-standard;
+  transition: right var(--duration-slide) var(--ease-standard);
 
   @include breakpoint(desktop) {
     right: 45%;
@@ -38,7 +38,7 @@
   display: block;
   left: -20%;
   padding: 0;
-  transition: left $duration-slide $ease-standard;
+  transition: left var(--duration-slide) var(--ease-standard);
 
   @include breakpoint(desktop) {
     left: 55%;

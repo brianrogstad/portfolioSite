@@ -13,12 +13,12 @@
   position: fixed;
   top: 0;
   transition:
-    left $duration-slide $ease-standard,
-    padding $duration-slide $ease-standard,
-    opacity $duration-slide $ease-standard,
-    background-color $duration-slide $ease-standard;
+    left var(--duration-slide) var(--ease-standard),
+    padding var(--duration-slide) var(--ease-standard),
+    opacity var(--duration-slide) var(--ease-standard),
+    background-color var(--duration-slide) var(--ease-standard);
   width: 100%;
-  z-index: $layer-header;
+  z-index: var(--layer-header);
   border-bottom: 1px solid var(--header-border);
 }
 
@@ -29,7 +29,7 @@
   .tagline {
     @include font-size(11);
 
-    font-family: $grotesk;
+    font-family: var(--font-grotesk);
     font-weight: 400;
     color: var(--text-muted);
     letter-spacing: 0.1em;

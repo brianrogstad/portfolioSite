@@ -3,7 +3,7 @@
 
 .main-nav {
   margin-left: auto;
-  z-index: $layer-nav;
+  z-index: var(--layer-nav);
 
   ul {
     list-style: none;
@@ -40,13 +40,13 @@
     display: flex;
     align-items: center;
     min-height: 44px; // WCAG 2.5.8 — minimum touch target
-    font-family: $grotesk;
+    font-family: var(--font-grotesk);
     font-weight: 400;
     letter-spacing: 0.02em;
     margin: 0;
     padding: 10px 20px;
     text-decoration: none;
-    transition: color $duration-base $ease-standard;
+    transition: color var(--duration-base) var(--ease-standard);
 
     &.active {
       color: var(--text-heading);
@@ -115,15 +115,15 @@
     min-width: 200px;
     background: var(--surface-overlay);
     border: 1px solid var(--border);
-    border-radius: $radius-panel;
-    box-shadow: $elevation-dropdown;
+    border-radius: var(--radius-panel);
+    box-shadow: var(--elevation-dropdown);
     padding: 8px 0;
 
     a {
       @include font-size(13);
 
       color: var(--text-secondary);
-      font-family: $grotesk;
+      font-family: var(--font-grotesk);
       font-weight: 400;
       padding: 8px 20px;
       min-height: 44px; // WCAG 2.5.8 — minimum touch target
@@ -131,8 +131,8 @@
       align-items: center;
       white-space: nowrap;
       transition:
-        background $duration-quick $ease-standard,
-        color $duration-quick $ease-standard;
+        background var(--duration-quick) var(--ease-standard),
+        color var(--duration-quick) var(--ease-standard);
 
       &:hover {
         background: var(--surface-raised);

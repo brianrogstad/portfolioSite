@@ -73,6 +73,25 @@ $on-dark-hover-wash: rgba($white, 0.05);
   --scrollbar-thumb-hover: #{$mist};
   --selection-bg: #{rgba($accent, 0.15)};
   --selection-text: #{$ink};
+
+  // Component tier: the same in both themes
+  --elevation-dropdown: #{$elevation-dropdown};
+  --elevation-card-hover: #{$elevation-card-hover};
+  --elevation-card-hover-on-dark: #{$elevation-card-hover-on-dark};
+  --elevation-drawer-inset: #{$elevation-drawer-inset};
+  --on-dark-title: #{$on-dark-title};
+  --on-dark-heading: #{$on-dark-heading};
+  --on-dark-link: #{$on-dark-link};
+  --on-dark-text: #{$on-dark-text};
+  --on-dark-muted: #{$on-dark-muted};
+  --on-dark-border: #{$on-dark-border};
+  --on-dark-divider: #{$on-dark-divider};
+  --on-dark-rule: #{$on-dark-rule};
+  --on-dark-hover-wash: #{$on-dark-hover-wash};
+  --text-on-project-card: #{$white};
+
+  // The tile behind a client logo, which only the dark theme draws
+  --surface-logo-tile: #{$snow};
 }
 
 @media (prefers-color-scheme: dark) {

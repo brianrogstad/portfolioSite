@@ -1,0 +1,24 @@
+// Component tier: radius, layer and motion
+// =============================================================
+// The custom properties component styles read. The values live in
+// _effects.scss, which stays variables only; _glob imports it just above.
+
+:root {
+  --radius-hair: #{$radius-hair};
+  --radius-tag: #{$radius-tag};
+  --radius-media: #{$radius-media};
+  --radius-panel: #{$radius-panel};
+  --radius-card: #{$radius-card};
+  --radius-skip-link: #{$radius-skip-link};
+  --layer-header: #{$layer-header};
+  --layer-nav: #{$layer-nav};
+  --layer-grain: #{$layer-grain};
+  --layer-skip-link: #{$layer-skip-link};
+  --duration-quick: #{$duration-quick};
+  --duration-base: #{$duration-base};
+  --duration-slide: #{$duration-slide};
+  --duration-lift: #{$duration-lift};
+  --duration-zoom: #{$duration-zoom};
+  --ease-standard: #{$ease-standard};
+  --ease-lift: #{$ease-lift};
+}

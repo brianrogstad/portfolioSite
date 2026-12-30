@@ -3,7 +3,7 @@
 
 .project-nav {
   background: var(--surface-inverse);
-  box-shadow: $elevation-drawer-inset;
+  box-shadow: var(--elevation-drawer-inset);
   display: none;
   height: 100%;
   left: 100%;
@@ -12,7 +12,7 @@
   padding: 0 2%;
   position: fixed;
   top: 0;
-  transition: left $duration-slide $ease-standard;
+  transition: left var(--duration-slide) var(--ease-standard);
   width: 40%;
 
   @include breakpoint(desktop) {
@@ -34,7 +34,7 @@
     @include font-size(10);
 
     color: var(--text-on-dark);
-    font-family: $grotesk;
+    font-family: var(--font-grotesk);
     font-weight: 500;
     letter-spacing: 0.14em;
     padding: 10px 0 10px 20px;
@@ -45,20 +45,20 @@
   li a {
     @include font-size(14);
 
-    border-bottom: 1px solid $on-dark-rule;
+    border-bottom: 1px solid var(--on-dark-rule);
     border-top: none;
     color: var(--text-on-dark-medium);
     display: block;
     float: none;
-    font-family: $grotesk;
+    font-family: var(--font-grotesk);
     font-weight: 300;
     margin: 0;
     padding: 12px 10px 12px 40px;
     text-align: left;
     text-decoration: none;
     transition:
-      color $duration-base $ease-standard,
-      background $duration-base $ease-standard;
+      color var(--duration-base) var(--ease-standard),
+      background var(--duration-base) var(--ease-standard);
 
     &:link,
     &:visited {
@@ -70,12 +70,12 @@
     }
 
     &:hover {
-      background: $on-dark-hover-wash;
+      background: var(--on-dark-hover-wash);
       color: var(--text-on-dark-bright);
     }
 
     &:last-child {
-      border-bottom: 1px solid $on-dark-rule;
+      border-bottom: 1px solid var(--on-dark-rule);
     }
   }
 }

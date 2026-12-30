@@ -84,3 +84,18 @@ test('no ad-hoc timing value outside the token files', () => {
     ).filter((hit) => !hit.includes('0.01ms')),
   ).toEqual([]);
 });
+
+// Component tier: a component or layout stylesheet reads custom properties,
+// never a SCSS variable. base/ defines them; utils/ holds the breakpoints,
+// which media queries cannot read from custom properties.
+test('component and layout styles read no SCSS variable', () => {
+  const src = path.resolve(__dirname, '..', 'src');
+  const hits = stylesheets(src)
+    .filter((p) => !/[\\/]styles[\\/](base|utils)[\\/]/.test(p))
+    .flatMap((p) =>
+      [...strip(readFileSync(p, 'utf8')).matchAll(/\$[a-zA-Z][\w-]*/g)].map(
+        (m) => `${path.basename(p)}: ${m[0]}`,
+      ),
+    );
+  expect(hits).toEqual([]);
+});

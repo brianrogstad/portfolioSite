@@ -1,4 +1,3 @@
-@use '../../../styles/base/effects' as *;
 @use '../../../styles/utils/mixins' as *;
 
 :host {
@@ -74,9 +73,9 @@
     gap: 0.25rem;
     padding: 1rem 1.25rem;
     border: 1px solid var(--cloud);
-    border-radius: $radius-media;
+    border-radius: var(--radius-media);
     color: var(--ink);
-    transition: border-color $duration-quick $ease-standard;
+    transition: border-color var(--duration-quick) var(--ease-standard);
 
     &:hover {
       border-color: var(--ink);
@@ -168,7 +167,7 @@
 .project-error__retry {
   background: var(--accent);
   border: 0;
-  border-radius: $radius-hair;
+  border-radius: var(--radius-hair);
   color: var(--text-on-dark-bright);
   cursor: pointer;
   font-family: inherit;

@@ -1,8 +1,9 @@
 // Radius, layer and motion tokens
 // =============================================================
 // Semantic names for every corner radius, stacking layer, duration and
-// easing curve. Variables only, so a component stylesheet can `@use` this
-// file without emitting CSS. Shadows and colors live in _colors.scss.
+// easing curve. Variables only; _properties.scss publishes them as the
+// custom properties component styles read. Shadows and colors live in
+// _colors.scss.
 
 // Corner radius
 $radius-hair: 2px; // rules, underlines, focus corners

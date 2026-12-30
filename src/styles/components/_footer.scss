@@ -6,11 +6,11 @@
 
   align-items: center;
   background: var(--surface-inverse);
-  border-top: 1px solid $on-dark-divider;
+  border-top: 1px solid var(--on-dark-divider);
   color: var(--text-on-dark);
   display: flex;
   flex-wrap: wrap;
-  font-family: $grotesk;
+  font-family: var(--font-grotesk);
   justify-content: flex-start;
   letter-spacing: 0.02em;
   margin: 0 auto;
@@ -60,7 +60,7 @@
   min-height: 24px;
   text-decoration: underline;
   text-underline-offset: 3px;
-  transition: color $duration-base $ease-standard;
+  transition: color var(--duration-base) var(--ease-standard);
 }
 
 .disclaimer a:hover,
