@@ -2,28 +2,27 @@
 // =============================================================
 
 .lost {
-    margin: 0 0 160px;
-    padding: 0;
-    width: 100%;
+  margin: 0 0 160px;
+  padding: 0;
+  width: 100%;
 
-    h3 {
-        margin: 0 5% 50px;
-        padding: 0;
-        text-align: center;
-    }
+  // Clears the fixed header by the same 150px as the About and Privacy titles.
+  header h1 {
+    margin: 150px 5% 48px;
+    text-align: center;
+  }
 
-    a {
-        display: block;
-        margin: 0 auto;
-        padding: 15px 0;
-        text-decoration: none;
-        width: 20%;
+  .lost__line {
+    margin: 0 5% 50px;
+    text-align: center;
+  }
 
-        @include breakpoint(max-width 978px) {
-            width: 30%;
-        }
-        @include breakpoint(max-width 768px) {
-            width: 70%;
-        }
-    }
+  // As wide as its words, so it sits in the middle and never breaks.
+  a {
+    display: block;
+    width: max-content;
+    margin: 0 auto;
+    padding: 15px 0;
+    text-decoration: none;
+  }
 }

@@ -17,6 +17,81 @@ test('the not-found page skips no heading level', async ({ page }) => {
   expect(results.violations).toEqual([]);
 });
 
+test('the not-found heading and line clear the fixed header', async ({ page }) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [375, 812],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/nope');
+    for (const text of [page.locator('h1'), page.locator('.lost__line')]) {
+      await expect(text).toBeVisible();
+      // Visible to Playwright is not the same as readable: ask what is on top.
+      const onTop = await text.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return el.contains(
+          document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2),
+        );
+      });
+      expect(onTop, `${await text.textContent()} at ${width}px`).toBe(true);
+    }
+  }
+});
+
+test('a wrong project address shows its title where the not-found page does', async ({ page }) => {
+  for (const width of [320, 375, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/nope');
+    await expect(page.locator('h1')).toHaveText('Page Not Found');
+    const reference = (await page.locator('h1').boundingBox())!;
+
+    await page.goto('/projects/nope');
+    const title = page.locator('h1');
+    await expect(title).toHaveText('Project Not Found');
+    const line = page.getByText("The project you're looking for doesn't exist.");
+    for (const text of [title, line]) {
+      const onTop = await text.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return el.contains(
+          document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2),
+        );
+      });
+      expect(onTop, `${await text.textContent()} at ${width}px`).toBe(true);
+      await expect(text).toHaveCSS('text-align', 'center');
+    }
+    const box = (await title.boundingBox())!;
+    expect([box.x, box.y, box.width], `title at ${width}px`).toEqual([
+      reference.x,
+      reference.y,
+      reference.width,
+    ]);
+  }
+});
+
+test('Return Home sits in the middle on one line on both not-found pages', async ({ page }) => {
+  for (const path of ['/nope', '/projects/nope']) {
+    for (const width of [1440, 768, 375, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(path);
+      // Measure the words, not the link's box: a wide box can be centred around left-set words.
+      const words = await page.getByRole('link', { name: 'Return Home' }).evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const lines = [...range.getClientRects()];
+        const box = range.getBoundingClientRect();
+        return {
+          lines: new Set(lines.map((line) => Math.round(line.top))).size,
+          offCentre: Math.round(
+            Math.abs(box.left + box.width / 2 - document.documentElement.clientWidth / 2),
+          ),
+        };
+      });
+      expect(words.lines, `${path} at ${width}px`).toBe(1);
+      expect(words.offCentre, `${path} at ${width}px`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test('a project reached from the home page is announced once loaded', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'View Screenshots: Version Seven' }).click();

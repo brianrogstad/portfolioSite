@@ -2,7 +2,8 @@
 @use '../../../styles/utils/mixins' as *;
 
 :host {
-  .main-column {
+  // Not the wrong-address state: `.lost` places it like the other not-found page.
+  .main-column:where(:not(.lost)) {
     margin-bottom: 3rem;
 
     header {
