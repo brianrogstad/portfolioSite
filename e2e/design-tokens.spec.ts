@@ -84,3 +84,12 @@ test('no ad-hoc timing value outside the token files', () => {
     ).filter((hit) => !hit.includes('0.01ms')),
   ).toEqual([]);
 });
+
+// Angular preloads every font the inlined CSS declares, used or not.
+test('only the Montserrat face the pages draw with is preloaded', async ({ page }) => {
+  await page.goto('/about');
+  const preloaded = await page
+    .locator('link[rel="preload"][as="font"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+  expect(preloaded).toEqual(['/fonts/Montserrat-Light.woff2']);
+});
